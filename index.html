@@ -141,6 +141,20 @@ details.com summary{font-family:var(--display);font-size:18px;font-weight:800}
 @keyframes flick{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.94,1.07) rotate(2deg)}}
 @keyframes ignite{from{transform:scale(0)}60%{transform:scale(1.6)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.flame,.flame.new{animation:none}}
+.cdl .flame.seq{animation-fill-mode:both}
+.wc{width:150px;height:190px;margin:10px auto 4px;display:block;overflow:visible}
+.wglow{opacity:1}
+.fglow{position:absolute;left:50%;top:38%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(245,192,74,.45),rgba(245,192,74,0) 68%);pointer-events:none;opacity:0}
+.spark{position:absolute;bottom:34%;width:6px;height:6px;border-radius:50%;background:#F5C04A;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+.wglow{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:wglowin 1.6s .5s ease-out forwards}
+@keyframes wglowin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.finale .fglow{animation:fglow 3.2s 3.6s ease-out forwards}
+@keyframes fglow{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:.55;transform:scale(1.25)}}
+.finale .spark{animation:sparkup 2.6s ease-out infinite}
+@keyframes sparkup{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-180px) scale(1.1)}}
+.finale h2,.finale .eyebrow{animation:rise .8s 3.4s ease-out both}
+}
 .inp{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0 10px}
 .hdr{display:flex;gap:8px;align-items:center}
 
@@ -249,7 +263,7 @@ var T = {
     chooseLang: "Choose your language", chooseFast: "Choose how you will fast", chooseFastP: "You can choose more than one, and change this at any time in the Fast tab.",
     begin: "Begin day 1", next: "Next", back: "Back",
     today: "Today", journey: "Journey", bible: "Bible", fast: "Fast", journal: "Journal",
-    dayOf: "Day {n} of 21", prevDay: "Previous day", nextDay: "Next day", read: "Read", pray: "Pray", reflect: "Reflect", devotional: "Devotional",
+    dayOf: "Day {n} of 21", prevDay: "Previous day", nextDay: "Next day", welEye: "Account created", welP: "Your account is ready. Your progress now saves automatically, so you can pick up where you left off on any device.", welBtn: "Begin", read: "Read", pray: "Pray", reflect: "Reflect", devotional: "Devotional",
     openReading: "Open today's reading", keyVerse: "Key verse", readTick: "I read today's passage", prayTick: "I prayed today", fastTick: "I kept my fast today",
     prayerSpace: "Your prayer, just for you", prayerPh: "Write what you are praying about…",
     journalPh: "Write what God is showing you…", completeDay: "Complete day {n}", completed: "Day {n} completed", undo: "Undo",
@@ -285,7 +299,7 @@ var T = {
     chooseLang: "Välj språk", chooseFast: "Välj hur du ska fasta", chooseFastP: "Du kan välja fler än en och ändra det när som helst i fliken Fasta.",
     begin: "Börja dag 1", next: "Nästa", back: "Tillbaka",
     today: "Idag", journey: "Resan", bible: "Bibel", fast: "Fasta", journal: "Dagbok",
-    dayOf: "Dag {n} av 21", prevDay: "Föregående dag", nextDay: "Nästa dag", read: "Läs", pray: "Be", reflect: "Begrunda", devotional: "Andakt",
+    dayOf: "Dag {n} av 21", prevDay: "Föregående dag", nextDay: "Nästa dag", welEye: "Konto skapat", welP: "Ditt konto är klart. Din framgång sparas nu automatiskt, så du kan fortsätta där du slutade på vilken enhet som helst.", welBtn: "Börja", read: "Läs", pray: "Be", reflect: "Begrunda", devotional: "Andakt",
     openReading: "Öppna dagens läsning", keyVerse: "Nyckelvers", readTick: "Jag läste dagens text", prayTick: "Jag bad idag", fastTick: "Jag höll min fasta idag",
     prayerSpace: "Din bön, bara för dig", prayerPh: "Skriv vad du ber om…",
     journalPh: "Skriv vad Gud visar dig…", completeDay: "Slutför dag {n}", completed: "Dag {n} klar", undo: "Ångra",
@@ -417,7 +431,7 @@ function installHtml() {
 }
 function render() {
   if (!C || !S) return;
-  var h, sig = [UI.screen && UI.screen.type, S.onboarded ? UI.tab : "o" + (UI.step || 1), !!UI.celebrate].join("|");
+  var h, sig = [UI.screen && UI.screen.type, S.onboarded ? UI.tab : "o" + (UI.step || 1), !!UI.celebrate, !!UI.welcome].join("|");
   if (UI.screen && UI.screen.type === "account") { h = accountHtml(); }
   else if (UI.screen && UI.screen.type === "pastor") { h = pastorHtml(); }
   else if (UI.screen && UI.screen.type === "wall") { h = wallHtml(); }
@@ -436,9 +450,10 @@ function render() {
     h += tabsHtml();
     if (UI.celebrate) h += celebrateHtml();
   }
+  if (UI.welcome) h += welcomeHtml();
   app.innerHTML = h;
   app.className = sig !== UI.sig ? (S.onboarded ? "enter" : "hello") : ""; UI.sig = sig;
-  UI.climb = null; document.body.style.overflow = UI.celebrate ? "hidden" : ""; if (UI.celebrate) afterCelebrate(); setListenUI();
+  UI.climb = null; document.body.style.overflow = UI.celebrate || UI.welcome ? "hidden" : ""; if (UI.celebrate) afterCelebrate(); if (UI.welcome) setTimeout(function () { var b = document.getElementById("wdb"); if (b) b.focus(); }, 50); setListenUI();
   if (UI.screen && UI.screen.type === "reader") fillReader();
   window.scrollTo(0, UI.keepScroll ? UI.keepScroll : 0); UI.keepScroll = 0;
 }
@@ -484,7 +499,8 @@ function candlesHtml(newN) {
   for (var n = 1; n <= TOTAL; n++) {
     var r = Math.floor((n - 1) / 7), c = (n - 1) % 7, x = 20 + c * 40, y = 44 + r * 46, lit = S.done.indexOf(n) >= 0;
     h += '<rect class="wax" x="' + (x - 6) + '" y="' + y + '" width="12" height="22" rx="2"/>';
-    if (lit) h += '<g class="flame' + (n === newN ? " new" : "") + '"><path class="fl1" d="M' + x + ',' + (y - 3) + ' C' + (x - 7) + ',' + (y - 10) + ' ' + (x - 3) + ',' + (y - 16) + ' ' + x + ',' + (y - 26) + ' C' + (x + 3) + ',' + (y - 17) + ' ' + (x + 7) + ',' + (y - 10) + ' ' + x + ',' + (y - 3) + 'Z"/><path class="fl2" d="M' + x + ',' + (y - 3) + ' C' + (x - 3) + ',' + (y - 7) + ' ' + (x - 1) + ',' + (y - 10) + ' ' + x + ',' + (y - 14) + ' C' + (x + 1) + ',' + (y - 10) + ' ' + (x + 3) + ',' + (y - 7) + ' ' + x + ',' + (y - 3) + 'Z"/></g>';
+    var seq = newN === "all", sd = seq ? ' style="animation-delay:' + ((n - 1) * 0.16).toFixed(2) + "s," + ((n - 1) * 0.16 + 0.9).toFixed(2) + 's"' : "";
+    if (lit) h += '<g class="flame' + (n === newN || seq ? " new" : "") + '"' + sd + '><path class="fl1" d="M' + x + ',' + (y - 3) + ' C' + (x - 7) + ',' + (y - 10) + ' ' + (x - 3) + ',' + (y - 16) + ' ' + x + ',' + (y - 26) + ' C' + (x + 3) + ',' + (y - 17) + ' ' + (x + 7) + ',' + (y - 10) + ' ' + x + ',' + (y - 3) + 'Z"/><path class="fl2" d="M' + x + ',' + (y - 3) + ' C' + (x - 3) + ',' + (y - 7) + ' ' + (x - 1) + ',' + (y - 10) + ' ' + x + ',' + (y - 14) + ' C' + (x + 1) + ',' + (y - 10) + ' ' + (x + 3) + ',' + (y - 7) + ' ' + x + ',' + (y - 3) + 'Z"/></g>';
     else h += '<line class="wick" x1="' + x + '" y1="' + (y - 1) + '" x2="' + x + '" y2="' + (y - 6) + '"/>';
   }
   return h + "</svg>";
@@ -494,12 +510,22 @@ function candleCard() {
 }
 function celebrateHtml() {
   var n = UI.celebrate, fin = allDone(), d = dayData(n);
-  var h = '<div class="cele" role="dialog" aria-modal="true" aria-label="' + esc(t("celeDone", { n: n })) + '">';
+  var h = '<div class="cele' + (fin ? " finale" : "") + '" role="dialog" aria-modal="true" aria-label="' + esc(t("celeDone", { n: n })) + '">';
+  if (fin) { h += '<div class="fglow" aria-hidden="true"></div>'; for (var k = 0; k < 14; k++) h += '<i class="spark" aria-hidden="true" style="left:' + (8 + k * 6.4).toFixed(1) + '%;animation-delay:' + (3.6 + (k % 5) * 0.45 + (k % 3) * 0.2).toFixed(2) + 's"></i>'; }
   h += '<p class="eyebrow">' + esc(t("celeDone", { n: n })) + "</p>";
   h += fin ? "<h2>" + esc(t("done21")) + '</h2><p style="max-width:420px">' + esc(t("done21p")) + "</p>" : "<h2>" + esc(L(d.title)) + "</h2>";
-  h += candlesHtml(n) + '<p class="small">' + esc(t("litCount", { n: S.done.length })) + "</p>";
+  h += candlesHtml(fin ? "all" : n) + '<p class="small">' + esc(t("litCount", { n: S.done.length })) + "</p>";
   if (!fin) h += '<div class="verse" id="cv">&hellip;<cite>' + esc(keyRef(d)) + "</cite></div>";
   h += '<button class="btn" style="margin-top:14px;min-width:200px" id="cdb" data-act="celebdone">' + esc(fin ? t("journal") : t("cont")) + "</button></div>";
+  return h;
+}
+function welcomeHtml() {
+  var nm = UI.welcome && UI.welcome.name ? UI.welcome.name : "";
+  var h = '<div class="cele" role="dialog" aria-modal="true" aria-label="' + esc(t("welEye")) + '">';
+  h += '<p class="eyebrow">' + esc(t("welEye")) + "</p><h2>" + esc(t("hello", { name: nm })) + "</h2>";
+  h += '<svg class="wc" viewBox="0 0 150 190" aria-hidden="true"><defs><radialGradient id="wg"><stop offset="0" stop-color="#F5C04A" stop-opacity=".55"/><stop offset="1" stop-color="#F5C04A" stop-opacity="0"/></radialGradient></defs><circle class="wglow" cx="75" cy="80" r="70" fill="url(#wg)"/><rect class="wax" x="62" y="104" width="26" height="62" rx="4"/>';
+  h += '<g class="flame new"><path class="fl1" d="M75,100 C58,82 66,68 75,40 C84,66 92,82 75,100Z"/><path class="fl2" d="M75,100 C68,91 73,84 75,74 C77,84 82,91 75,100Z"/></g></svg>';
+  h += '<p style="max-width:380px">' + esc(t("welP")) + '</p><button class="btn" style="margin-top:16px;min-width:200px" id="wdb" data-act="welcomedone">' + esc(t("welBtn")) + "</button></div>";
   return h;
 }
 function afterCelebrate() {
@@ -835,6 +861,7 @@ document.addEventListener("click", function (e) {
   else if (a === "account") { UI.screen = { type: "account" }; UI.acctMode = "in"; render(); }
   else if (a === "closeaccount") { UI.screen = null; UI.confirmDelete = false; UI.confirmReset = false; render(); }
   else if (a === "resetprog") { resetProgress(); }
+  else if (a === "welcomedone") { UI.welcome = null; render(); }
   else if (a === "confirmdone") { UI.screen = null; UI.tab = "today"; render(); }
   else if (a === "acctmode") { var ee = document.getElementById("ae"); if (ee) UI.acctEmail = ee.value; UI.acctMode = el.getAttribute("data-m"); render(); }
   else if (a === "acctsubmit") { acctSubmit(); }
@@ -1270,7 +1297,7 @@ function acctSubmit() {
     var sess = r.data && r.data.session;
     if (!sess) { setAmsg(t("checkEmail")); return; }
     CLOUD.user = sess.user;
-    return (up ? saveProfile(nm, true) : Promise.resolve()).then(pullAndMerge).then(loadProfile).then(function () { fetchCount(); if (!wasOn) { UI.screen = null; UI.tab = "today"; } render(); });
+    return (up ? saveProfile(nm, true) : Promise.resolve()).then(pullAndMerge).then(loadProfile).then(function () { fetchCount(); if (!wasOn) { UI.screen = null; UI.tab = "today"; } if (up) { UI.screen = null; UI.welcome = { name: nm }; } render(); });
   }).catch(function (e) { setAmsg(friendly(e)); });
 }
 function acctSignOut() {

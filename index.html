@@ -263,7 +263,7 @@ var T = {
     chooseLang: "Choose your language", chooseFast: "Choose how you will fast", chooseFastP: "You can choose more than one, and change this at any time in the Fast tab.",
     begin: "Begin day 1", next: "Next", back: "Back",
     today: "Today", journey: "Journey", bible: "Bible", fast: "Fast", journal: "Journal",
-    dayOf: "Day {n} of 21", prevDay: "Previous day", nextDay: "Next day", welEye: "Account created", welP: "Your account is ready. Your progress now saves automatically, so you can pick up where you left off on any device.", welBtn: "Begin", read: "Read", pray: "Pray", reflect: "Reflect", devotional: "Devotional",
+    dayOf: "Day {n} of 21", prevDay: "Previous day", nextDay: "Next day", welEye: "Account created", welP: "Your account is ready. Your progress now saves automatically, so you can pick up where you left off on any device.", welBtn: "Begin", pPastors: "Pastors", pPastorsP: "Pastors can see members' names and progress, and manage groups and the prayer wall. The person needs to make an account in the app first.", pPastorEmail: "Email of the account", pPastorAdd: "Make pastor", pPastorAsk: "Make {em} a pastor? They will see members' names and progress and can manage groups and the prayer wall.", pPastorDone: "{name} is now a pastor.", pPastorNoAcct: "No account with that email. Ask them to create one in the app first.", pPastorSql: "This needs supabase-make-pastor.sql to be run once.", pPastorList: "Current pastors", read: "Read", pray: "Pray", reflect: "Reflect", devotional: "Devotional",
     openReading: "Open today's reading", keyVerse: "Key verse", readTick: "I read today's passage", prayTick: "I prayed today", fastTick: "I kept my fast today",
     prayerSpace: "Your prayer, just for you", prayerPh: "Write what you are praying about…",
     journalPh: "Write what God is showing you…", completeDay: "Complete day {n}", completed: "Day {n} completed", undo: "Undo",
@@ -299,7 +299,7 @@ var T = {
     chooseLang: "Välj språk", chooseFast: "Välj hur du ska fasta", chooseFastP: "Du kan välja fler än en och ändra det när som helst i fliken Fasta.",
     begin: "Börja dag 1", next: "Nästa", back: "Tillbaka",
     today: "Idag", journey: "Resan", bible: "Bibel", fast: "Fasta", journal: "Dagbok",
-    dayOf: "Dag {n} av 21", prevDay: "Föregående dag", nextDay: "Nästa dag", welEye: "Konto skapat", welP: "Ditt konto är klart. Din framgång sparas nu automatiskt, så du kan fortsätta där du slutade på vilken enhet som helst.", welBtn: "Börja", read: "Läs", pray: "Be", reflect: "Begrunda", devotional: "Andakt",
+    dayOf: "Dag {n} av 21", prevDay: "Föregående dag", nextDay: "Nästa dag", welEye: "Konto skapat", welP: "Ditt konto är klart. Din framgång sparas nu automatiskt, så du kan fortsätta där du slutade på vilken enhet som helst.", welBtn: "Börja", pPastors: "Pastorer", pPastorsP: "Pastorer ser medlemmarnas namn och framsteg och hanterar grupper och förbönsväggen. Personen måste först skapa ett konto i appen.", pPastorEmail: "E-post till kontot", pPastorAdd: "Gör till pastor", pPastorAsk: "Göra {em} till pastor? Hen ser medlemmarnas namn och framsteg och kan hantera grupper och förbönsväggen.", pPastorDone: "{name} är nu pastor.", pPastorNoAcct: "Inget konto med den e-posten. Be personen skapa ett i appen först.", pPastorSql: "Det här kräver att supabase-make-pastor.sql körs en gång.", pPastorList: "Nuvarande pastorer", read: "Läs", pray: "Be", reflect: "Begrunda", devotional: "Andakt",
     openReading: "Öppna dagens läsning", keyVerse: "Nyckelvers", readTick: "Jag läste dagens text", prayTick: "Jag bad idag", fastTick: "Jag höll min fasta idag",
     prayerSpace: "Din bön, bara för dig", prayerPh: "Skriv vad du ber om…",
     journalPh: "Skriv vad Gud visar dig…", completeDay: "Slutför dag {n}", completed: "Dag {n} klar", undo: "Ångra",
@@ -894,7 +894,8 @@ document.addEventListener("click", function (e) {
   else if (a === "walldel") { wallAct("wall_delete", { rid: el.getAttribute("data-id") }); }
   else if (a === "wallok") { wallAct("wall_moderate", { rid: el.getAttribute("data-id"), approve: true }); }
   else if (a === "wallno") { wallAct("wall_moderate", { rid: el.getAttribute("data-id"), approve: false }); }
-  else if (a === "openpastor") { UI.screen = { type: "pastor" }; loadPastor(); }
+  else if (a === "pastoradd") { addPastor(); }
+  else if (a === "openpastor") { UI.pastorMsg = ""; UI.screen = { type: "pastor" }; loadPastor(); }
   else if (a === "closepastor") { UI.screen = { type: "account" }; render(); }
 });
 document.addEventListener("keydown", function (e) {
@@ -1020,11 +1021,21 @@ function profSave() {
 function loadPastor() {
   UI.pastor = { loading: true };
   render();
-  Promise.all([SB.rpc("pastor_totals"), SB.rpc("pastor_overview"), SB.rpc("pastor_groups"), SB.rpc("testimony_list")]).then(function (r) {
+  Promise.all([SB.rpc("pastor_totals"), SB.rpc("pastor_overview"), SB.rpc("pastor_groups"), SB.rpc("testimony_list"), SB.rpc("staff_list")]).then(function (r) {
     if (r[0].error || r[1].error) { UI.pastor = { err: (r[0].error || r[1].error).message || "" }; }
-    else UI.pastor = { totals: r[0].data, rows: r[1].data || [], groups: (r[2] && r[2].data) || [], gerr: (r[2] && r[2].error && r[2].error.message) || "", testi: (r[3] && r[3].data) || [], terr: (r[3] && r[3].error && r[3].error.message) || "" };
+    else UI.pastor = { totals: r[0].data, rows: r[1].data || [], groups: (r[2] && r[2].data) || [], gerr: (r[2] && r[2].error && r[2].error.message) || "", testi: (r[3] && r[3].data) || [], terr: (r[3] && r[3].error && r[3].error.message) || "", staff: (r[4] && r[4].data) || [], serr: !!(r[4] && r[4].error) };
     render();
   }).catch(function (e) { UI.pastor = { err: (e && e.message) || "" }; render(); });
+}
+function addPastor() {
+  var inp = document.getElementById("pe"), em = inp ? (inp.value || "").trim() : "";
+  if (!SB || !/^\S+@\S+\.\S+$/.test(em)) { UI.pastorMsg = t("errEmail"); render(); return; }
+  if (!window.confirm(t("pPastorAsk", { em: em }))) return;
+  SB.rpc("staff_add_pastor", { em: em }).then(function (r) {
+    var m = r.error ? (r.error.message || "") : "";
+    UI.pastorMsg = r.error ? (/no such account/i.test(m) ? t("pPastorNoAcct") : /not allowed/i.test(m) ? t("pDenied") : /staff_add_pastor|schema cache|function/i.test(m) ? t("pPastorSql") : friendly(r.error)) : t("pPastorDone", { name: r.data || em });
+    loadPastor();
+  });
 }
 function pastorHtml() {
   var P = UI.pastor || {}, h = '<div class="top"><button class="pill" data-act="closepastor">&larr; ' + esc(t("closeReader")) + '</button><button class="pill" data-act="openpastor">' + esc(t("refresh")) + "</button></div>";
@@ -1054,6 +1065,13 @@ function pastorHtml() {
   (P.groups || []).forEach(function (g) {
     h += '<div style="border-top:1px solid var(--line);padding:8px 0"><b>' + esc(g.name) + '</b> <span class="small">&middot; ' + esc(g.code) + '</span><br><span class="small">' + esc(t("pLeader")) + ": " + esc(g.leader || "") + " &middot; " + esc(t("pMembersN", { n: g.members })) + " &middot; " + esc(t("pDoneToday", { n: g.active_today })) + " &middot; " + esc(g.finished) + '/' + esc(g.members) + ' 21</span><div style="margin-top:6px"><button class="pill" data-act="grpmanage" data-id="' + esc(g.id) + '" data-name="' + esc(g.name) + '">' + esc(t("pManage")) + '</button> <button class="pill" data-act="groupdelete" data-id="' + esc(g.id) + '">' + esc(t("pDeleteGroup")) + "</button></div></div>";
   });
+  h += "</div>";
+  h += '<div class="card"><h3>' + esc(t("pPastors")) + '</h3><p class="small">' + esc(t("pPastorsP")) + "</p>";
+  if (P.serr) h += '<p class="small" role="alert" style="margin-top:8px">' + esc(t("pPastorSql")) + "</p>";
+  else {
+    (P.staff || []).forEach(function (x) { h += '<p style="border-top:1px solid var(--line);padding:6px 0;margin:0"><b>' + esc(x.name || x.email) + '</b>' + (x.name ? ' <span class="small">&middot; ' + esc(x.email) + "</span>" : "") + "</p>"; });
+    h += '<label class="small" for="pe" style="display:block;margin-top:10px">' + esc(t("pPastorEmail")) + '</label><input class="inp" id="pe" type="email" autocomplete="off" autocapitalize="none"><div style="margin-top:10px"><button class="btn alt" data-act="pastoradd">' + esc(t("pPastorAdd")) + '</button></div><p class="small" role="status" style="margin-top:8px">' + esc(UI.pastorMsg || "") + "</p>";
+  }
   h += "</div>";
   h += '<div class="card"><h3>' + esc(t("pMembers")) + '</h3><p class="small">' + esc(t("pastorNote")) + "</p>";
   var rows = P.rows || [];

@@ -249,7 +249,7 @@ var T = {
     chooseLang: "Choose your language", chooseFast: "Choose how you will fast", chooseFastP: "You can choose more than one, and change this at any time in the Fast tab.",
     begin: "Begin day 1", next: "Next", back: "Back",
     today: "Today", journey: "Journey", bible: "Bible", fast: "Fast", journal: "Journal",
-    dayOf: "Day {n} of 21", read: "Read", pray: "Pray", reflect: "Reflect", devotional: "Devotional",
+    dayOf: "Day {n} of 21", prevDay: "Previous day", nextDay: "Next day", read: "Read", pray: "Pray", reflect: "Reflect", devotional: "Devotional",
     openReading: "Open today's reading", keyVerse: "Key verse", readTick: "I read today's passage", prayTick: "I prayed today", fastTick: "I kept my fast today",
     prayerSpace: "Your prayer, just for you", prayerPh: "Write what you are praying about…",
     journalPh: "Write what God is showing you…", completeDay: "Complete day {n}", completed: "Day {n} completed", undo: "Undo",
@@ -285,7 +285,7 @@ var T = {
     chooseLang: "Välj språk", chooseFast: "Välj hur du ska fasta", chooseFastP: "Du kan välja fler än en och ändra det när som helst i fliken Fasta.",
     begin: "Börja dag 1", next: "Nästa", back: "Tillbaka",
     today: "Idag", journey: "Resan", bible: "Bibel", fast: "Fasta", journal: "Dagbok",
-    dayOf: "Dag {n} av 21", read: "Läs", pray: "Be", reflect: "Begrunda", devotional: "Andakt",
+    dayOf: "Dag {n} av 21", prevDay: "Föregående dag", nextDay: "Nästa dag", read: "Läs", pray: "Be", reflect: "Begrunda", devotional: "Andakt",
     openReading: "Öppna dagens läsning", keyVerse: "Nyckelvers", readTick: "Jag läste dagens text", prayTick: "Jag bad idag", fastTick: "Jag höll min fasta idag",
     prayerSpace: "Din bön, bara för dig", prayerPh: "Skriv vad du ber om…",
     journalPh: "Skriv vad Gud visar dig…", completeDay: "Slutför dag {n}", completed: "Dag {n} klar", undo: "Ångra",
@@ -660,6 +660,7 @@ function todayHtml() {
   if (SB && CLOUD.user && CLOUD.profileLoaded && !(CLOUD.profile && CLOUD.profile.name)) h += nameBanner();
   if (CLOUD.profile && CLOUD.profile.name) h += '<p class="small" style="margin:0 0 2px">' + esc(t("hello", { name: CLOUD.profile.name })) + "</p>";
   h += '<div class="hero"><div class="numeral" aria-hidden="true">' + n + '</div><div><p class="eyebrow">' + esc(t("dayOf", { n: n })) + "</p><h1>" + esc(L(d.title)) + "</h1></div></div>";
+  h += '<div class="row" style="margin:0 0 10px;flex-wrap:nowrap"><button class="btn alt" style="flex:1"' + (n > 1 ? ' data-act="gotoday" data-n="' + (n - 1) + '"' : " disabled") + ">&larr; " + esc(t("prevDay")) + '</button><button class="btn alt" style="flex:1"' + (n < TOTAL ? ' data-act="gotoday" data-n="' + (n + 1) + '"' : " disabled") + ">" + esc(t("nextDay")) + " &rarr;</button></div>";
   h += mountainHtml() + '<p class="small" id="cnt" style="margin:2px 0 8px">' + esc(countText()) + "</p>";
   if (allDone() && !UI.view) h += '<div class="card celebrate"><h2>' + esc(t("done21")) + "</h2><p>" + esc(t("done21p")) + '</p><div style="margin-top:10px"><button class="btn alt" style="background:#fff;color:#151A33" data-act="tab" data-tab="journal">' + esc(t("journal")) + "</button></div></div>";
   h += prayHead("P", "pause") + '<div class="card"><p>' + esc(t("pauseLine")) + "</p></div>";

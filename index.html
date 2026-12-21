@@ -662,11 +662,14 @@ function onboardHtml() {
     h += '<h1 style="font-size:32px;margin:6px 0 12px;text-align:center">' + esc(t("landWelcome")) + '</h1><p style="text-align:center">' + esc(t("landSub")) + '</p><p class="small" style="text-align:center;margin-top:10px">' + esc(t("pauseH")) + " &middot; " + esc(t("rejoiceH")) + " &middot; " + esc(t("askH")) + " &middot; " + esc(t("yieldH")) + "</p>";
     h += '<p style="margin-top:14px">' + esc(t("welcomeP")) + "</p>";
     h += '<h2 style="font-size:16px;margin-top:20px">' + esc(t("chooseLang")) + '</h2><div class="lang"><button class="btn ' + (S.lang === "en" ? "" : "alt") + '" data-act="setlang" data-l="en">English</button><button class="btn ' + (S.lang === "sv" ? "" : "alt") + '" data-act="setlang" data-l="sv">Svenska</button></div>';
-    h += '<button class="btn full" data-act="step" data-s="2">' + esc(t("next")) + "</button>";
+    h += '<button class="btn full" data-act="step" data-s="6">' + esc(t("next")) + "</button>";
     if (SB) h += '<p style="text-align:center;margin-top:16px"><button class="pill" data-act="account">' + esc(t("haveAcct")) + "</button></p>";
+  } else if (step === 6) {
+    h += aboutAppHtml();
+    h += '<div class="row" style="margin-top:16px"><button class="btn alt" data-act="step" data-s="1">' + esc(t("back")) + '</button><button class="btn" style="flex:1" data-act="step" data-s="2">' + esc(t("next")) + "</button></div>";
   } else if (step === 2) {
     h += '<h1 style="font-size:26px;margin:6px 0 6px">' + esc(t("chooseFast")) + '</h1><p class="small">' + esc(t("chooseFastP")) + "</p>" + fastOptionsHtml() + healthHtml();
-    h += '<div class="row"><button class="btn alt" data-act="step" data-s="1">' + esc(t("back")) + '</button><button class="btn" style="flex:1" data-act="step" data-s="3">' + esc(t("next")) + "</button></div>";
+    h += '<div class="row"><button class="btn alt" data-act="step" data-s="6">' + esc(t("back")) + '</button><button class="btn" style="flex:1" data-act="step" data-s="3">' + esc(t("next")) + "</button></div>";
   } else if (step === 3) {
     h += expectHtml();
     h += '<div class="row"><button class="btn alt" data-act="step" data-s="2">' + esc(t("back")) + '</button><button class="btn" style="flex:1" data-act="step" data-s="4">' + esc(t("next")) + "</button></div>";
@@ -684,6 +687,25 @@ function onboardHtml() {
     h += '<p style="margin-top:12px"><button class="pill" data-act="step" data-s="4">&larr; ' + esc(t("back")) + "</button></p>";
   }
   return h;
+}
+function aboutAppHtml() {
+  var x = S.lang === "sv" ? {
+    h: "Vad \u00e4r det h\u00e4r?",
+    a: "21 dagar d\u00e4r vi som f\u00f6rsamling s\u00f6ker Gud tillsammans i b\u00f6rjan av \u00e5ret, genom b\u00f6n, fasta och Apostlag\u00e4rningarna.",
+    b: "Det handlar inte bara om att be Gud om det vi vill ha. Det handlar om att fr\u00e5ga vad han vill av oss: av dig, i den h\u00e4r tiden av ditt liv, och av oss tillsammans som f\u00f6rsamling.",
+    d: "Varje dag", dl: ["L\u00e4s ett avsnitt ur Apostlag\u00e4rningarna", "Be med P.R.A.Y.", "Brottas med tv\u00e5 fr\u00e5gor", "St\u00e5 tillsammans med f\u00f6rsamlingen i v\u00e5rt b\u00f6nefokus"],
+    w: "V\u00e5rt stora b\u00f6nefokus", wl: ["Att bygga starka familjer och sunda relationer", "En ny byggnad f\u00f6r SOS Church Stockholm", "Djupare l\u00e4rjungaskap"],
+    e: "Du beh\u00f6ver inte ha fastat f\u00f6rut. Kom som du \u00e4r."
+  } : {
+    h: "What is this?",
+    a: "21 days of our church seeking God together at the start of the year, through prayer, fasting and the book of Acts.",
+    b: "It isn\u2019t only about asking God for what we want. It\u2019s about asking what He wants of us: of you, in this season of your life, and of us together as a church.",
+    d: "Each day", dl: ["Read a passage from Acts", "Pray using P.R.A.Y.", "Wrestle with two questions", "Stand with the church in our prayer focus"],
+    w: "Our Big Prayer Focus", wl: ["Building strong families and healthy relationships", "A new building for SOS Church Stockholm", "Deeper discipleship"],
+    e: "You don\u2019t need to have fasted before. Come as you are."
+  };
+  function card(title, items, tag) { return '<div class="card"><h3>' + esc(title) + "</h3><" + tag + ' style="padding-left:20px">' + items.map(function (i) { return '<li style="margin-top:6px">' + esc(i) + "</li>"; }).join("") + "</" + tag + "></div>"; }
+  return '<h1 style="font-size:26px;margin:6px 0 10px">' + esc(x.h) + "</h1><p>" + esc(x.a) + '</p><p style="margin-top:10px">' + esc(x.b) + "</p>" + card(x.d, x.dl, "ul") + card(x.w, x.wl, "ol") + "<p>" + esc(x.e) + "</p>";
 }
 function askingMe() { return S.lang === "sv" ? "I dag ber Jesus mig att\u2026" : "Today Jesus is asking me to\u2026"; }
 function prayTitle() { return S.lang === "sv" ? "Varf\u00f6r vi P.R.A.Y." : "Why we P.R.A.Y."; }

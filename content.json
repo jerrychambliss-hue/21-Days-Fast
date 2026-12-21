@@ -5,16 +5,16 @@
  },
  "weeks": [
   {
-   "en": "Week 1: Deeper Discipleship",
-   "sv": "Vecka 1: Djupare lärjungaskap"
+   "en": "Week 1: Family & Relationships",
+   "sv": "Vecka 1: Familj och relationer"
   },
   {
-   "en": "Week 2: Family & Relationships",
-   "sv": "Vecka 2: Familj och relationer"
+   "en": "Week 2: Making Room",
+   "sv": "Vecka 2: Gör plats"
   },
   {
-   "en": "Week 3: Making Room",
-   "sv": "Vecka 3: Gör plats"
+   "en": "Week 3: Deeper Discipleship",
+   "sv": "Vecka 3: Djupare lärjungaskap"
   }
  ],
  "days": [
@@ -95,33 +95,33 @@
    ],
    "church": {
     "theme": {
-     "en": "Deeper Discipleship",
-     "sv": "Djupare lärjungaskap"
+     "en": "Family & Relationships",
+     "sv": "Familj och relationer"
     },
     "focus": {
-     "en": "Growing deeper in Jesus and becoming more like Him",
-     "sv": "Vi växer djupare i Jesus och blir mer lika honom"
+     "en": "Building strong families and healthy relationships",
+     "sv": "Vi bygger starka familjer och sunda relationer"
     },
     "points": {
      "en": [
-      "Pray that we would grow deeper in Jesus and become more like Him."
+      "Pray for our households to serve the Lord."
      ],
      "sv": [
-      "Be att vi ska växa djupare i Jesus och bli mer lika honom."
+      "Be att våra hem ska tjäna Herren."
      ]
     },
     "ref": [
-     "luke",
-     6,
-     40
+     "joshua",
+     24,
+     15
     ],
     "me": {
-     "en": "Where is Jesus inviting you to become more like Him?",
-     "sv": "Var bjuder Jesus in dig att bli mer lik honom?"
+     "en": "What would it look like for your home to serve the Lord more fully?",
+     "sv": "Hur skulle det se ut om ditt hem tjänade Herren mer helhjärtat?"
     },
     "us": {
-     "en": "What might someone learn about Jesus by watching your life?",
-     "sv": "Vad kan någon lära sig om Jesus genom att se ditt liv?"
+     "en": "Which household could you encourage, even if it isn't yours?",
+     "sv": "Vilket hem kan du uppmuntra, även om det inte är ditt eget?"
     }
    }
   },
@@ -202,33 +202,33 @@
    ],
    "church": {
     "theme": {
-     "en": "Deeper Discipleship",
-     "sv": "Djupare lärjungaskap"
+     "en": "Family & Relationships",
+     "sv": "Familj och relationer"
     },
     "focus": {
-     "en": "Freedom & Deliverance",
-     "sv": "Frihet och befrielse"
+     "en": "Children Following Jesus",
+     "sv": "Barn som följer Jesus"
     },
     "points": {
      "en": [
-      "Pray for people to experience freedom from oppression, addictions and destructive patterns."
+      "Pray for our children to grow up knowing Jesus and following Him all the days of their lives."
      ],
      "sv": [
-      "Be att människor ska få uppleva frihet från förtryck, beroenden och destruktiva mönster."
+      "Be att våra barn ska växa upp med att känna Jesus och följa honom hela livet."
      ]
     },
     "ref": [
-     "john",
-     8,
-     36
+     "proverbs",
+     22,
+     6
     ],
     "me": {
-     "en": "What habit or pattern have you stopped expecting to be free from?",
-     "sv": "Vilken vana eller vilket mönster har du slutat tro att du kan bli fri från?"
+     "en": "What might children learn about Jesus from watching you?",
+     "sv": "Vad kan barn lära sig om Jesus genom att se dig?"
     },
     "us": {
-     "en": "Who around you needs freedom, and how could you pray with them?",
-     "sv": "Vem i din närhet behöver frihet, och hur kan du be tillsammans med den personen?"
+     "en": "Which child in this church will you pray for by name?",
+     "sv": "Vilket barn i församlingen vill du be för vid namn?"
     }
    }
   },
@@ -310,35 +310,34 @@
    ],
    "church": {
     "theme": {
-     "en": "Deeper Discipleship",
-     "sv": "Djupare lärjungaskap"
+     "en": "Family & Relationships",
+     "sv": "Familj och relationer"
     },
     "focus": {
-     "en": "Freedom & Deliverance",
-     "sv": "Frihet och befrielse"
+     "en": "Children Following Jesus",
+     "sv": "Barn som följer Jesus"
     },
     "points": {
      "en": [
-      "Pray for healing from bitterness, unforgiveness and wounds.",
-      "Believe for lives completely transformed by the power of Jesus."
+      "Pray for parents to have wisdom and grace to lead their children in faith."
      ],
      "sv": [
-      "Be om helande från bitterhet, oförsonlighet och sår.",
-      "Tro för liv som förvandlas helt genom Jesu kraft."
+      "Be om vishet och nåd för föräldrar att leda sina barn i tron."
      ]
     },
     "ref": [
-     "psalms",
-     147,
-     3
+     "deuteronomy",
+     6,
+     6,
+     7
     ],
     "me": {
-     "en": "What hurt are you still carrying, and what would it take to forgive?",
-     "sv": "Vilket sår bär du fortfarande på, och vad skulle krävas för att förlåta?"
+     "en": "Where do you need wisdom to pass on your faith, and who could you ask?",
+     "sv": "Var behöver du vishet för att föra tron vidare, och vem kan du fråga?"
     },
     "us": {
-     "en": "Is there someone you've stopped believing Jesus can change?",
-     "sv": "Finns det någon du har slutat tro att Jesus kan förändra?"
+     "en": "How could you stand with a parent who is tired?",
+     "sv": "Hur kan du stötta en förälder som är trött?"
     }
    }
   },
@@ -419,33 +418,33 @@
    ],
    "church": {
     "theme": {
-     "en": "Deeper Discipleship",
-     "sv": "Djupare lärjungaskap"
+     "en": "Family & Relationships",
+     "sv": "Familj och relationer"
     },
     "focus": {
-     "en": "Devoted Disciples",
-     "sv": "Hängivna lärjungar"
+     "en": "Healthy Relationships",
+     "sv": "Sunda relationer"
     },
     "points": {
      "en": [
-      "Pray for a deeper hunger for God’s Word, prayer and His presence."
+      "Pray for strong marriages, healthy friendships and unity in our families."
      ],
      "sv": [
-      "Be om en djupare hunger efter Guds ord, bön och hans närvaro."
+      "Be för starka äktenskap, sunda vänskaper och enhet i våra familjer."
      ]
     },
     "ref": [
-     "acts",
-     2,
-     42
+     "1peter",
+     4,
+     8
     ],
     "me": {
-     "en": "What do you reach for first when you're hungry for something more?",
-     "sv": "Vad sträcker du dig efter först när du längtar efter något mer?"
+     "en": "Which relationship needs your effort as well as your prayers?",
+     "sv": "Vilken relation behöver din insats och inte bara dina böner?"
     },
     "us": {
-     "en": "If our church prayed and read the Word as you do, what would it be like?",
-     "sv": "Om vår församling bad och läste Bibeln som du gör, hur skulle den då vara?"
+     "en": "How do you build unity here, and where could you do better?",
+     "sv": "Hur bygger du enhet här, och var kan du göra det bättre?"
     }
    }
   },
@@ -527,34 +526,36 @@
    ],
    "church": {
     "theme": {
-     "en": "Deeper Discipleship",
-     "sv": "Djupare lärjungaskap"
+     "en": "Family & Relationships",
+     "sv": "Familj och relationer"
     },
     "focus": {
-     "en": "Devoted Disciples",
-     "sv": "Hängivna lärjungar"
+     "en": "Healthy Relationships",
+     "sv": "Sunda relationer"
     },
     "points": {
      "en": [
-      "Pray for a church devoted to fellowship, breaking bread and prayer."
+      "Pray for a culture of forgiveness, grace and genuine love.",
+      "That we would love deeply and keep no record of wrongs."
      ],
      "sv": [
-      "Be för en församling hängiven åt gemenskap, brödsbrytelse och bön."
+      "Be för en kultur av förlåtelse, nåd och äkta kärlek.",
+      "Att vi ska älska innerligt och inte hålla räkning på oförrätter."
      ]
     },
     "ref": [
-     "acts",
-     2,
-     46,
-     47
+     "1corinthians",
+     13,
+     4,
+     7
     ],
     "me": {
-     "en": "Is church somewhere you attend, or family you're devoted to?",
-     "sv": "Är församlingen en plats du går till, eller en familj du är hängiven?"
+     "en": "Is there a wrong you're still keeping a record of?",
+     "sv": "Finns det en oförrätt som du fortfarande håller räkning på?"
     },
     "us": {
-     "en": "Who could you share a meal and pray with this week?",
-     "sv": "Vem kan du äta och be tillsammans med den här veckan?"
+     "en": "Who could you show grace to before they've earned it?",
+     "sv": "Vem kan du visa nåd innan personen har förtjänat det?"
     }
    }
   },
@@ -635,34 +636,35 @@
    ],
    "church": {
     "theme": {
-     "en": "Deeper Discipleship",
-     "sv": "Djupare lärjungaskap"
+     "en": "Family & Relationships",
+     "sv": "Familj och relationer"
     },
     "focus": {
-     "en": "Devoted Disciples",
-     "sv": "Hängivna lärjungar"
+     "en": "Future Marriages",
+     "sv": "Framtida äktenskap"
     },
     "points": {
      "en": [
-      "That we would grow as disciples and build a strong community of faith."
+      "Pray for those who are single and believing God to meet someone.",
+      "Pray for godly relationships and marriages built on Jesus."
      ],
      "sv": [
-      "Att vi ska växa som lärjungar och bygga en stark trosgemenskap."
+      "Be för dem som är singlar och tror Gud för att få möta någon.",
+      "Be för gudfruktiga relationer och äktenskap byggda på Jesus."
      ]
     },
     "ref": [
-     "colossians",
-     2,
-     6,
-     7
+     "psalms",
+     37,
+     4
     ],
     "me": {
-     "en": "Where have you stopped growing, and what might be holding you back?",
-     "sv": "Var har du slutat växa, och vad kan det vara som håller dig tillbaka?"
+     "en": "If you're single, what would trusting God with that desire look like? If not, how are you including those who are?",
+     "sv": "Om du är singel: hur skulle det se ut att lita på Gud med den längtan? Om inte: hur inkluderar du dem som är det?"
     },
     "us": {
-     "en": "Who are you helping to grow, and who is helping you?",
-     "sv": "Vem hjälper du att växa, och vem hjälper dig?"
+     "en": "How can we help singles feel like family here?",
+     "sv": "Hur kan vi hjälpa singlar att känna sig som familj här?"
     }
    }
   },
@@ -743,34 +745,33 @@
    ],
    "church": {
     "theme": {
-     "en": "Deeper Discipleship",
-     "sv": "Djupare lärjungaskap"
+     "en": "Family & Relationships",
+     "sv": "Familj och relationer"
     },
     "focus": {
-     "en": "Returning to Our First Love",
-     "sv": "Tillbaka till den första kärleken"
+     "en": "Future Marriages",
+     "sv": "Framtida äktenskap"
     },
     "points": {
      "en": [
-      "Pray for a fresh passion and love for Jesus."
+      "Pray for wisdom to find the right person and build a life together."
      ],
      "sv": [
-      "Be om ny passion och kärlek till Jesus."
+      "Be om vishet att hitta rätt person och bygga ett liv tillsammans."
      ]
     },
     "ref": [
-     "revelation",
-     2,
-     4,
-     5
+     "proverbs",
+     18,
+     22
     ],
     "me": {
-     "en": "When did you last feel real passion for Jesus, and what has changed since?",
-     "sv": "När kände du senast en verklig passion för Jesus, och vad har förändrats sedan dess?"
+     "en": "How is God shaping you into the kind of person you'd hope to build a life with?",
+     "sv": "Hur formar Gud dig till en sådan person som du själv skulle vilja bygga ett liv med?"
     },
     "us": {
-     "en": "How could you stir that love in someone else?",
-     "sv": "Hur kan du väcka den kärleken hos någon annan?"
+     "en": "Whose wisdom about relationships do you need, or who could use yours?",
+     "sv": "Vems vishet om relationer behöver du, eller vem kan behöva din?"
     }
    }
   },
@@ -852,33 +853,33 @@
    ],
    "church": {
     "theme": {
-     "en": "Family & Relationships",
-     "sv": "Familj och relationer"
+     "en": "A New Building for the Church",
+     "sv": "En ny byggnad för församlingen"
     },
     "focus": {
-     "en": "Building strong families and healthy relationships",
-     "sv": "Vi bygger starka familjer och sunda relationer"
+     "en": "Believing God for a place to grow, build and reach more people",
+     "sv": "Vi tror Gud för en plats att växa, bygga och nå fler"
     },
     "points": {
      "en": [
-      "Pray for our households to serve the Lord."
+      "Pray that God would give us a place to grow, build and reach more people."
      ],
      "sv": [
-      "Be att våra hem ska tjäna Herren."
+      "Be att Gud ska ge oss en plats att växa, bygga och nå fler."
      ]
     },
     "ref": [
      "joshua",
      24,
-     15
+     13
     ],
     "me": {
-     "en": "What would it look like for your home to serve the Lord more fully?",
-     "sv": "Hur skulle det se ut om ditt hem tjänade Herren mer helhjärtat?"
+     "en": "Can you believe God for this place, or are you still waiting to see?",
+     "sv": "Kan du tro Gud för den här platsen, eller väntar du fortfarande på att få se?"
     },
     "us": {
-     "en": "Which household could you encourage, even if it isn't yours?",
-     "sv": "Vilket hem kan du uppmuntra, även om det inte är ditt eget?"
+     "en": "Who would you love to see reached there, and how can you reach toward them now?",
+     "sv": "Vem längtar du efter att se nådd där, och hur kan du nå ut till den personen redan nu?"
     }
    }
   },
@@ -960,33 +961,33 @@
    ],
    "church": {
     "theme": {
-     "en": "Family & Relationships",
-     "sv": "Familj och relationer"
+     "en": "A New Building for the Church",
+     "sv": "En ny byggnad för församlingen"
     },
     "focus": {
-     "en": "Children Following Jesus",
-     "sv": "Barn som följer Jesus"
+     "en": "God-Ordained Connections & Open Doors",
+     "sv": "Gudagivna kontakter och öppna dörrar"
     },
     "points": {
      "en": [
-      "Pray for our children to grow up knowing Jesus and following Him all the days of their lives."
+      "Pray for the right connections, people and decision-makers."
      ],
      "sv": [
-      "Be att våra barn ska växa upp med att känna Jesus och följa honom hela livet."
+      "Be för rätt kontakter, människor och beslutsfattare."
      ]
     },
     "ref": [
-     "proverbs",
+     "luke",
      22,
-     6
+     10
     ],
     "me": {
-     "en": "What might children learn about Jesus from watching you?",
-     "sv": "Vad kan barn lära sig om Jesus genom att se dig?"
+     "en": "Who has God connected you with that you haven't thought to ask?",
+     "sv": "Vem har Gud knutit dig samman med som du inte har tänkt på att fråga?"
     },
     "us": {
-     "en": "Which child in this church will you pray for by name?",
-     "sv": "Vilket barn i församlingen vill du be för vid namn?"
+     "en": "Will you pray for the people who will decide about our building?",
+     "sv": "Vill du be för dem som ska fatta beslut om vår byggnad?"
     }
    }
   },
@@ -1068,34 +1069,35 @@
    ],
    "church": {
     "theme": {
-     "en": "Family & Relationships",
-     "sv": "Familj och relationer"
+     "en": "A New Building for the Church",
+     "sv": "En ny byggnad för församlingen"
     },
     "focus": {
-     "en": "Children Following Jesus",
-     "sv": "Barn som följer Jesus"
+     "en": "God-Ordained Connections & Open Doors",
+     "sv": "Gudagivna kontakter och öppna dörrar"
     },
     "points": {
      "en": [
-      "Pray for parents to have wisdom and grace to lead their children in faith."
+      "Pray for supernatural favour and open doors.",
+      "That God would lead us to the right building, at the right time."
      ],
      "sv": [
-      "Be om vishet och nåd för föräldrar att leda sina barn i tron."
+      "Be om övernaturlig ynnest och öppna dörrar.",
+      "Att Gud ska leda oss till rätt byggnad, vid rätt tid."
      ]
     },
     "ref": [
-     "deuteronomy",
-     6,
-     6,
-     7
+     "revelation",
+     3,
+     8
     ],
     "me": {
-     "en": "Where do you need wisdom to pass on your faith, and who could you ask?",
-     "sv": "Var behöver du vishet för att föra tron vidare, och vem kan du fråga?"
+     "en": "Can you trust God's timing, even if the building looks different than you pictured?",
+     "sv": "Kan du lita på Guds tidpunkt, även om byggnaden ser annorlunda ut än du tänkt dig?"
     },
     "us": {
-     "en": "How could you stand with a parent who is tired?",
-     "sv": "Hur kan du stötta en förälder som är trött?"
+     "en": "Is there a door you could knock on for us?",
+     "sv": "Finns det en dörr du kan knacka på för vår skull?"
     }
    }
   },
@@ -1177,33 +1179,33 @@
    ],
    "church": {
     "theme": {
-     "en": "Family & Relationships",
-     "sv": "Familj och relationer"
+     "en": "A New Building for the Church",
+     "sv": "En ny byggnad för församlingen"
     },
     "focus": {
-     "en": "Healthy Relationships",
-     "sv": "Sunda relationer"
+     "en": "A House With Many Rooms",
+     "sv": "Ett hus med många rum"
     },
     "points": {
      "en": [
-      "Pray for strong marriages, healthy friendships and unity in our families."
+      "Pray for a building with room for growth and everything God has placed in our hearts."
      ],
      "sv": [
-      "Be för starka äktenskap, sunda vänskaper och enhet i våra familjer."
+      "Be för en byggnad med plats för tillväxt och allt Gud har lagt på våra hjärtan."
      ]
     },
     "ref": [
-     "1peter",
-     4,
-     8
+     "john",
+     14,
+     2
     ],
     "me": {
-     "en": "Which relationship needs your effort as well as your prayers?",
-     "sv": "Vilken relation behöver din insats och inte bara dina böner?"
+     "en": "What has God put in your heart that needs room to happen?",
+     "sv": "Vad har Gud lagt på ditt hjärta som behöver plats för att bli av?"
     },
     "us": {
-     "en": "How do you build unity here, and where could you do better?",
-     "sv": "Hur bygger du enhet här, och var kan du göra det bättre?"
+     "en": "When that room opens, where will you serve?",
+     "sv": "När det rummet öppnas, var vill du tjäna?"
     }
    }
   },
@@ -1284,36 +1286,35 @@
    ],
    "church": {
     "theme": {
-     "en": "Family & Relationships",
-     "sv": "Familj och relationer"
+     "en": "A New Building for the Church",
+     "sv": "En ny byggnad för församlingen"
     },
     "focus": {
-     "en": "Healthy Relationships",
-     "sv": "Sunda relationer"
+     "en": "A House With Many Rooms",
+     "sv": "Ett hus med många rum"
     },
     "points": {
      "en": [
-      "Pray for a culture of forgiveness, grace and genuine love.",
-      "That we would love deeply and keep no record of wrongs."
+      "Sunday celebrations, Bible school, kids, youth, offices, creative rooms and more.",
+      "A place where we can equip, disciple and send people."
      ],
      "sv": [
-      "Be för en kultur av förlåtelse, nåd och äkta kärlek.",
-      "Att vi ska älska innerligt och inte hålla räkning på oförrätter."
+      "Söndagsgudstjänster, bibelskola, barn, ungdom, kontor, kreativa rum och mer.",
+      "En plats där vi kan utrusta, göra lärjungar och sända ut människor."
      ]
     },
     "ref": [
-     "1corinthians",
-     13,
-     4,
-     7
+     "isaiah",
+     54,
+     2
     ],
     "me": {
-     "en": "Is there a wrong you're still keeping a record of?",
-     "sv": "Finns det en oförrätt som du fortfarande håller räkning på?"
+     "en": "Are you open to being sent, or hoping it will be someone else?",
+     "sv": "Är du öppen för att bli sänd, eller hoppas du att det blir någon annan?"
     },
     "us": {
-     "en": "Who could you show grace to before they've earned it?",
-     "sv": "Vem kan du visa nåd innan personen har förtjänat det?"
+     "en": "Who could you start equipping now?",
+     "sv": "Vem kan du börja utrusta redan nu?"
     }
    }
   },
@@ -1394,35 +1395,35 @@
    ],
    "church": {
     "theme": {
-     "en": "Family & Relationships",
-     "sv": "Familj och relationer"
+     "en": "A New Building for the Church",
+     "sv": "En ny byggnad för församlingen"
     },
     "focus": {
-     "en": "Future Marriages",
-     "sv": "Framtida äktenskap"
+     "en": "Financial Provision & Generous Givers",
+     "sv": "Ekonomisk försörjning och generösa givare"
     },
     "points": {
      "en": [
-      "Pray for those who are single and believing God to meet someone.",
-      "Pray for godly relationships and marriages built on Jesus."
+      "Pray for an increase of faithful and regular givers.",
+      "Pray for people who are ready to carry the vision financially."
      ],
      "sv": [
-      "Be för dem som är singlar och tror Gud för att få möta någon.",
-      "Be för gudfruktiga relationer och äktenskap byggda på Jesus."
+      "Be om fler trofasta och regelbundna givare.",
+      "Be för människor som är redo att bära visionen ekonomiskt."
      ]
     },
     "ref": [
-     "psalms",
-     37,
-     4
+     "haggai",
+     1,
+     8
     ],
     "me": {
-     "en": "If you're single, what would trusting God with that desire look like? If not, how are you including those who are?",
-     "sv": "Om du är singel: hur skulle det se ut att lita på Gud med den längtan? Om inte: hur inkluderar du dem som är det?"
+     "en": "What does your giving say about your trust in God?",
+     "sv": "Vad säger ditt givande om din tillit till Gud?"
     },
     "us": {
-     "en": "How can we help singles feel like family here?",
-     "sv": "Hur kan vi hjälpa singlar att känna sig som familj här?"
+     "en": "What part of the vision could you help carry regularly?",
+     "sv": "Vilken del av visionen kan du vara med och bära regelbundet?"
     }
    }
   },
@@ -1504,33 +1505,33 @@
    ],
    "church": {
     "theme": {
-     "en": "Family & Relationships",
-     "sv": "Familj och relationer"
+     "en": "A New Building for the Church",
+     "sv": "En ny byggnad för församlingen"
     },
     "focus": {
-     "en": "Future Marriages",
-     "sv": "Framtida äktenskap"
+     "en": "Financial Provision & Generous Givers",
+     "sv": "Ekonomisk försörjning och generösa givare"
     },
     "points": {
      "en": [
-      "Pray for wisdom to find the right person and build a life together."
+      "Pray for the members of SOS Church to be financially blessed and promoted."
      ],
      "sv": [
-      "Be om vishet att hitta rätt person och bygga ett liv tillsammans."
+      "Be att medlemmarna i SOS Church ska bli ekonomiskt välsignade och befordrade."
      ]
     },
     "ref": [
-     "proverbs",
-     18,
-     22
+     "2corinthians",
+     9,
+     8
     ],
     "me": {
-     "en": "How is God shaping you into the kind of person you'd hope to build a life with?",
-     "sv": "Hur formar Gud dig till en sådan person som du själv skulle vilja bygga ett liv med?"
+     "en": "Where do you need to trust God for provision or promotion?",
+     "sv": "Var behöver du lita på Gud för försörjning eller befordran?"
     },
     "us": {
-     "en": "Whose wisdom about relationships do you need, or who could use yours?",
-     "sv": "Vems vishet om relationer behöver du, eller vem kan behöva din?"
+     "en": "If God blesses you this year, how could that bless the vision?",
+     "sv": "Om Gud välsignar dig i år, hur kan det bli till välsignelse för visionen?"
     }
    }
   },
@@ -1611,33 +1612,33 @@
    ],
    "church": {
     "theme": {
-     "en": "A New Building for the Church",
-     "sv": "En ny byggnad för församlingen"
+     "en": "Deeper Discipleship",
+     "sv": "Djupare lärjungaskap"
     },
     "focus": {
-     "en": "Believing God for a place to grow, build and reach more people",
-     "sv": "Vi tror Gud för en plats att växa, bygga och nå fler"
+     "en": "Growing deeper in Jesus and becoming more like Him",
+     "sv": "Vi växer djupare i Jesus och blir mer lika honom"
     },
     "points": {
      "en": [
-      "Pray that God would give us a place to grow, build and reach more people."
+      "Pray that we would grow deeper in Jesus and become more like Him."
      ],
      "sv": [
-      "Be att Gud ska ge oss en plats att växa, bygga och nå fler."
+      "Be att vi ska växa djupare i Jesus och bli mer lika honom."
      ]
     },
     "ref": [
-     "joshua",
-     24,
-     13
+     "luke",
+     6,
+     40
     ],
     "me": {
-     "en": "Can you believe God for this place, or are you still waiting to see?",
-     "sv": "Kan du tro Gud för den här platsen, eller väntar du fortfarande på att få se?"
+     "en": "Where is Jesus inviting you to become more like Him?",
+     "sv": "Var bjuder Jesus in dig att bli mer lik honom?"
     },
     "us": {
-     "en": "Who would you love to see reached there, and how can you reach toward them now?",
-     "sv": "Vem längtar du efter att se nådd där, och hur kan du nå ut till den personen redan nu?"
+     "en": "What might someone learn about Jesus by watching your life?",
+     "sv": "Vad kan någon lära sig om Jesus genom att se ditt liv?"
     }
    }
   },
@@ -1718,33 +1719,33 @@
    ],
    "church": {
     "theme": {
-     "en": "A New Building for the Church",
-     "sv": "En ny byggnad för församlingen"
+     "en": "Deeper Discipleship",
+     "sv": "Djupare lärjungaskap"
     },
     "focus": {
-     "en": "God-Ordained Connections & Open Doors",
-     "sv": "Gudagivna kontakter och öppna dörrar"
+     "en": "Freedom & Deliverance",
+     "sv": "Frihet och befrielse"
     },
     "points": {
      "en": [
-      "Pray for the right connections, people and decision-makers."
+      "Pray for people to experience freedom from oppression, addictions and destructive patterns."
      ],
      "sv": [
-      "Be för rätt kontakter, människor och beslutsfattare."
+      "Be att människor ska få uppleva frihet från förtryck, beroenden och destruktiva mönster."
      ]
     },
     "ref": [
-     "luke",
-     22,
-     10
+     "john",
+     8,
+     36
     ],
     "me": {
-     "en": "Who has God connected you with that you haven't thought to ask?",
-     "sv": "Vem har Gud knutit dig samman med som du inte har tänkt på att fråga?"
+     "en": "What habit or pattern have you stopped expecting to be free from?",
+     "sv": "Vilken vana eller vilket mönster har du slutat tro att du kan bli fri från?"
     },
     "us": {
-     "en": "Will you pray for the people who will decide about our building?",
-     "sv": "Vill du be för dem som ska fatta beslut om vår byggnad?"
+     "en": "Who around you needs freedom, and how could you pray with them?",
+     "sv": "Vem i din närhet behöver frihet, och hur kan du be tillsammans med den personen?"
     }
    }
   },
@@ -1825,35 +1826,35 @@
    ],
    "church": {
     "theme": {
-     "en": "A New Building for the Church",
-     "sv": "En ny byggnad för församlingen"
+     "en": "Deeper Discipleship",
+     "sv": "Djupare lärjungaskap"
     },
     "focus": {
-     "en": "God-Ordained Connections & Open Doors",
-     "sv": "Gudagivna kontakter och öppna dörrar"
+     "en": "Freedom & Deliverance",
+     "sv": "Frihet och befrielse"
     },
     "points": {
      "en": [
-      "Pray for supernatural favour and open doors.",
-      "That God would lead us to the right building, at the right time."
+      "Pray for healing from bitterness, unforgiveness and wounds.",
+      "Believe for lives completely transformed by the power of Jesus."
      ],
      "sv": [
-      "Be om övernaturlig ynnest och öppna dörrar.",
-      "Att Gud ska leda oss till rätt byggnad, vid rätt tid."
+      "Be om helande från bitterhet, oförsonlighet och sår.",
+      "Tro för liv som förvandlas helt genom Jesu kraft."
      ]
     },
     "ref": [
-     "revelation",
-     3,
-     8
+     "psalms",
+     147,
+     3
     ],
     "me": {
-     "en": "Can you trust God's timing, even if the building looks different than you pictured?",
-     "sv": "Kan du lita på Guds tidpunkt, även om byggnaden ser annorlunda ut än du tänkt dig?"
+     "en": "What hurt are you still carrying, and what would it take to forgive?",
+     "sv": "Vilket sår bär du fortfarande på, och vad skulle krävas för att förlåta?"
     },
     "us": {
-     "en": "Is there a door you could knock on for us?",
-     "sv": "Finns det en dörr du kan knacka på för vår skull?"
+     "en": "Is there someone you've stopped believing Jesus can change?",
+     "sv": "Finns det någon du har slutat tro att Jesus kan förändra?"
     }
    }
   },
@@ -1935,33 +1936,33 @@
    ],
    "church": {
     "theme": {
-     "en": "A New Building for the Church",
-     "sv": "En ny byggnad för församlingen"
+     "en": "Deeper Discipleship",
+     "sv": "Djupare lärjungaskap"
     },
     "focus": {
-     "en": "A House With Many Rooms",
-     "sv": "Ett hus med många rum"
+     "en": "Devoted Disciples",
+     "sv": "Hängivna lärjungar"
     },
     "points": {
      "en": [
-      "Pray for a building with room for growth and everything God has placed in our hearts."
+      "Pray for a deeper hunger for God’s Word, prayer and His presence."
      ],
      "sv": [
-      "Be för en byggnad med plats för tillväxt och allt Gud har lagt på våra hjärtan."
+      "Be om en djupare hunger efter Guds ord, bön och hans närvaro."
      ]
     },
     "ref": [
-     "john",
-     14,
-     2
+     "acts",
+     2,
+     42
     ],
     "me": {
-     "en": "What has God put in your heart that needs room to happen?",
-     "sv": "Vad har Gud lagt på ditt hjärta som behöver plats för att bli av?"
+     "en": "What do you reach for first when you're hungry for something more?",
+     "sv": "Vad sträcker du dig efter först när du längtar efter något mer?"
     },
     "us": {
-     "en": "When that room opens, where will you serve?",
-     "sv": "När det rummet öppnas, var vill du tjäna?"
+     "en": "If our church prayed and read the Word as you do, what would it be like?",
+     "sv": "Om vår församling bad och läste Bibeln som du gör, hur skulle den då vara?"
     }
    }
   },
@@ -2044,35 +2045,36 @@
    ],
    "church": {
     "theme": {
-     "en": "A New Building for the Church",
-     "sv": "En ny byggnad för församlingen"
+     "en": "Deeper Discipleship",
+     "sv": "Djupare lärjungaskap"
     },
     "focus": {
-     "en": "A House With Many Rooms",
-     "sv": "Ett hus med många rum"
+     "en": "Devoted Disciples",
+     "sv": "Hängivna lärjungar"
     },
     "points": {
      "en": [
-      "Sunday celebrations, Bible school, kids, youth, offices, creative rooms and more.",
-      "A place where we can equip, disciple and send people."
+      "Pray for a church devoted to fellowship, breaking bread and prayer.",
+      "That we would grow as disciples and build a strong community of faith."
      ],
      "sv": [
-      "Söndagsgudstjänster, bibelskola, barn, ungdom, kontor, kreativa rum och mer.",
-      "En plats där vi kan utrusta, göra lärjungar och sända ut människor."
+      "Be för en församling hängiven åt gemenskap, brödsbrytelse och bön.",
+      "Att vi ska växa som lärjungar och bygga en stark trosgemenskap."
      ]
     },
     "ref": [
-     "isaiah",
-     54,
-     2
+     "acts",
+     2,
+     46,
+     47
     ],
     "me": {
-     "en": "Are you open to being sent, or hoping it will be someone else?",
-     "sv": "Är du öppen för att bli sänd, eller hoppas du att det blir någon annan?"
+     "en": "Is church somewhere you attend, or family you're devoted to?",
+     "sv": "Är församlingen en plats du går till, eller en familj du är hängiven?"
     },
     "us": {
-     "en": "Who could you start equipping now?",
-     "sv": "Vem kan du börja utrusta redan nu?"
+     "en": "Who are you helping to grow, and who is helping you?",
+     "sv": "Vem hjälper du att växa, och vem hjälper dig?"
     }
    }
   },
@@ -2153,37 +2155,34 @@
    ],
    "church": {
     "theme": {
-     "en": "A New Building for the Church",
-     "sv": "En ny byggnad för församlingen"
+     "en": "Deeper Discipleship",
+     "sv": "Djupare lärjungaskap"
     },
     "focus": {
-     "en": "Financial Provision & Generous Givers",
-     "sv": "Ekonomisk försörjning och generösa givare"
+     "en": "Returning to Our First Love",
+     "sv": "Tillbaka till den första kärleken"
     },
     "points": {
      "en": [
-      "Pray for an increase of faithful and regular givers.",
-      "Pray for people who are ready to carry the vision financially.",
-      "Pray for the members of SOS Church to be financially blessed and promoted."
+      "Pray for a fresh passion and love for Jesus."
      ],
      "sv": [
-      "Be om fler trofasta och regelbundna givare.",
-      "Be för människor som är redo att bära visionen ekonomiskt.",
-      "Be att medlemmarna i SOS Church ska bli ekonomiskt välsignade och befordrade."
+      "Be om ny passion och kärlek till Jesus."
      ]
     },
     "ref": [
-     "haggai",
-     1,
-     8
+     "revelation",
+     2,
+     4,
+     5
     ],
     "me": {
-     "en": "What does your giving say about your trust in God?",
-     "sv": "Vad säger ditt givande om din tillit till Gud?"
+     "en": "When did you last feel real passion for Jesus, and what has changed since?",
+     "sv": "När kände du senast en verklig passion för Jesus, och vad har förändrats sedan dess?"
     },
     "us": {
-     "en": "If God blesses you this year, how could that bless the vision?",
-     "sv": "Om Gud välsignar dig i år, hur kan det bli till välsignelse för visionen?"
+     "en": "How could you stir that love in someone else?",
+     "sv": "Hur kan du väcka den kärleken hos någon annan?"
     }
    }
   },

@@ -271,7 +271,7 @@ var T = {
     chooseLang: "Choose your language", chooseFast: "Choose how you will fast", chooseFastP: "You can choose more than one, and change this at any time in the Fast tab.",
     begin: "Begin day 1", next: "Next", back: "Back",
     today: "Today", journey: "Journey", bible: "Bible", fast: "Fast", journal: "Journal",
-    dayOf: "Day {n} of 21", prevDay: "Previous day", nextDay: "Next day", welEye: "Account created", welP: "Your account is ready. Your progress now saves automatically, so you can pick up where you left off on any device.", welBtn: "Begin", pPastors: "Pastors", pPastorsP: "Pastors can see members' names and progress, and manage groups and the prayer wall. The person needs to make an account in the app first.", pPastorEmail: "Email of the account", pPastorAdd: "Make pastor", pPastorAsk: "Make {em} a pastor? They will see members' names and progress and can manage groups and the prayer wall.", pPastorDone: "{name} is now a pastor.", pPastorNoAcct: "No account with that email. Ask them to create one in the app first.", pPastorSql: "This needs supabase-make-pastor.sql to be run once.", pPastorList: "Current pastors", read: "Read", pray: "Pray", reflect: "Reflect", devotional: "Devotional",
+    dayOf: "Day {n} of 21", prevDay: "Previous day", nextDay: "Next day", welEye: "Account created", welP: "Your account is ready. Your progress now saves automatically, so you can pick up where you left off on any device.", welBtn: "Begin", pPastors: "Pastors", pPastorsP: "Pastors can see members' names and progress, and manage groups and the prayer wall. The person needs to make an account in the app first.", pPastorEmail: "Email of the account", pPastorAdd: "Make pastor", lgAdd: "Make Life Group Leader", lgAsk: "Make {em} a Life Group Leader? They can create groups and lead them. They will not see the Pastor view.", lgDone: "{name} is now a Life Group Leader.", lgSql: "This needs supabase-group-leaders.sql to be run once.", lgList: "Life Group Leaders", lgRemoveAsk: "Remove {name} as a Life Group Leader? Their existing groups stay.", lgMake: "Make a group", pPastorAsk: "Make {em} a pastor? They will see members' names and progress and can manage groups and the prayer wall.", pPastorDone: "{name} is now a pastor.", pPastorNoAcct: "No account with that email. Ask them to create one in the app first.", pPastorSql: "This needs supabase-make-pastor.sql to be run once.", pPastorList: "Current pastors", read: "Read", pray: "Pray", reflect: "Reflect", devotional: "Devotional",
     openReading: "Open today's reading", keyVerse: "Key verse", readTick: "I read today's passage", prayTick: "I prayed today", fastTick: "I kept my fast today",
     prayerSpace: "Your prayer, just for you", prayerPh: "Write what you are praying about…",
     journalPh: "Write what God is showing you…", completeDay: "Complete day {n}", completed: "Day {n} completed", undo: "Undo",
@@ -307,7 +307,7 @@ var T = {
     chooseLang: "Välj språk", chooseFast: "Välj hur du ska fasta", chooseFastP: "Du kan välja fler än en och ändra det när som helst i fliken Fasta.",
     begin: "Börja dag 1", next: "Nästa", back: "Tillbaka",
     today: "Idag", journey: "Resan", bible: "Bibel", fast: "Fasta", journal: "Dagbok",
-    dayOf: "Dag {n} av 21", prevDay: "Föregående dag", nextDay: "Nästa dag", welEye: "Konto skapat", welP: "Ditt konto är klart. Din framgång sparas nu automatiskt, så du kan fortsätta där du slutade på vilken enhet som helst.", welBtn: "Börja", pPastors: "Pastorer", pPastorsP: "Pastorer ser medlemmarnas namn och framsteg och hanterar grupper och förbönsväggen. Personen måste först skapa ett konto i appen.", pPastorEmail: "E-post till kontot", pPastorAdd: "Gör till pastor", pPastorAsk: "Göra {em} till pastor? Hen ser medlemmarnas namn och framsteg och kan hantera grupper och förbönsväggen.", pPastorDone: "{name} är nu pastor.", pPastorNoAcct: "Inget konto med den e-posten. Be personen skapa ett i appen först.", pPastorSql: "Det här kräver att supabase-make-pastor.sql körs en gång.", pPastorList: "Nuvarande pastorer", read: "Läs", pray: "Be", reflect: "Begrunda", devotional: "Andakt",
+    dayOf: "Dag {n} av 21", prevDay: "Föregående dag", nextDay: "Nästa dag", welEye: "Konto skapat", welP: "Ditt konto är klart. Din framgång sparas nu automatiskt, så du kan fortsätta där du slutade på vilken enhet som helst.", welBtn: "Börja", pPastors: "Pastorer", pPastorsP: "Pastorer ser medlemmarnas namn och framsteg och hanterar grupper och förbönsväggen. Personen måste först skapa ett konto i appen.", pPastorEmail: "E-post till kontot", pPastorAdd: "Gör till pastor", lgAdd: "Gör till livsgruppsledare", lgAsk: "Göra {em} till livsgruppsledare? Hen kan skapa och leda grupper men ser inte pastorsvyn.", lgDone: "{name} är nu livsgruppsledare.", lgSql: "Det här kräver att supabase-group-leaders.sql körs en gång.", lgList: "Livsgruppsledare", lgRemoveAsk: "Ta bort {name} som livsgruppsledare? Befintliga grupper finns kvar.", lgMake: "Skapa en grupp", pPastorAsk: "Göra {em} till pastor? Hen ser medlemmarnas namn och framsteg och kan hantera grupper och förbönsväggen.", pPastorDone: "{name} är nu pastor.", pPastorNoAcct: "Inget konto med den e-posten. Be personen skapa ett i appen först.", pPastorSql: "Det här kräver att supabase-make-pastor.sql körs en gång.", pPastorList: "Nuvarande pastorer", read: "Läs", pray: "Be", reflect: "Begrunda", devotional: "Andakt",
     openReading: "Öppna dagens läsning", keyVerse: "Nyckelvers", readTick: "Jag läste dagens text", prayTick: "Jag bad idag", fastTick: "Jag höll min fasta idag",
     prayerSpace: "Din bön, bara för dig", prayerPh: "Skriv vad du ber om…",
     journalPh: "Skriv vad Gud visar dig…", completeDay: "Slutför dag {n}", completed: "Dag {n} klar", undo: "Ångra",
@@ -909,6 +909,9 @@ document.addEventListener("click", function (e) {
   else if (a === "hidepush") { S.hidePush = true; save(); render(); }
   else if (a === "praywin") { UI.prayWin = true; render(); }
   else if (a === "prayok") { UI.prayWin = false; S.seenPray = true; saveLocal(); render(); }
+  else if (a === "lgadd") addGroupLeader();
+  else if (a === "lgremove") removeGroupLeader(el.getAttribute("data-id"), el.getAttribute("data-name"));
+  else if (a === "lgmake") { GR.making = !GR.making; render(); }
   else if (a === "hideinstall") { S.hideInstall = true; save(); render(); }
   else if (a === "complete") { if (S.done.indexOf(n) < 0) S.done.push(n); save(); cloudComplete(n, true); UI.view = null; UI.celebrate = n; UI.lastN = n; try { if (navigator.vibrate) navigator.vibrate([40, 60, 90]); } catch (x) {} render(); }
   else if (a === "celebdone") { var dn = S.done.length; UI.celebrate = null; UI.climb = { from: Math.min(UI.lastN || 1, TOTAL), to: Math.min((UI.lastN || 1) + 1, TOTAL), p0: Math.max(0, (dn - 1) / TOTAL), p1: dn / TOTAL }; if (allDone()) { UI.climb = null; UI.tab = "journal"; } render(); }
@@ -1082,9 +1085,9 @@ function profSave() {
 function loadPastor() {
   UI.pastor = { loading: true };
   render();
-  Promise.all([SB.rpc("pastor_totals"), SB.rpc("pastor_overview"), SB.rpc("pastor_groups"), SB.rpc("testimony_list"), SB.rpc("staff_list")]).then(function (r) {
+  Promise.all([SB.rpc("pastor_totals"), SB.rpc("pastor_overview"), SB.rpc("pastor_groups"), SB.rpc("testimony_list"), SB.rpc("staff_list"), SB.rpc("staff_group_leader_list")]).then(function (r) {
     if (r[0].error || r[1].error) { UI.pastor = { err: (r[0].error || r[1].error).message || "" }; }
-    else UI.pastor = { totals: r[0].data, rows: r[1].data || [], groups: (r[2] && r[2].data) || [], gerr: (r[2] && r[2].error && r[2].error.message) || "", testi: (r[3] && r[3].data) || [], terr: (r[3] && r[3].error && r[3].error.message) || "", staff: (r[4] && r[4].data) || [], serr: !!(r[4] && r[4].error) };
+    else UI.pastor = { totals: r[0].data, rows: r[1].data || [], groups: (r[2] && r[2].data) || [], gerr: (r[2] && r[2].error && r[2].error.message) || "", testi: (r[3] && r[3].data) || [], terr: (r[3] && r[3].error && r[3].error.message) || "", staff: (r[4] && r[4].data) || [], serr: !!(r[4] && r[4].error), lgs: (r[5] && r[5].data) || [], lgerr: !!(r[5] && r[5].error) };
     render();
   }).catch(function (e) { UI.pastor = { err: (e && e.message) || "" }; render(); });
 }
@@ -1097,6 +1100,20 @@ function addPastor() {
     UI.pastorMsg = r.error ? (/no such account/i.test(m) ? t("pPastorNoAcct") : /not allowed/i.test(m) ? t("pDenied") : /staff_add_pastor|schema cache|function/i.test(m) ? t("pPastorSql") : friendly(r.error)) : t("pPastorDone", { name: r.data || em });
     loadPastor();
   });
+}
+function addGroupLeader() {
+  var inp = document.getElementById("pe"), em = inp ? (inp.value || "").trim() : "";
+  if (!SB || !/^\S+@\S+\.\S+$/.test(em)) { UI.pastorMsg = t("errEmail"); render(); return; }
+  if (!window.confirm(t("lgAsk", { em: em }))) return;
+  SB.rpc("staff_add_group_leader", { em: em }).then(function (r) {
+    var m = r.error ? (r.error.message || "") : "";
+    UI.pastorMsg = r.error ? (/no such account/i.test(m) ? t("pPastorNoAcct") : /not allowed/i.test(m) ? t("pDenied") : /staff_add_group_leader|schema cache|function/i.test(m) ? t("lgSql") : friendly(r.error)) : t("lgDone", { name: r.data || em });
+    loadPastor();
+  });
+}
+function removeGroupLeader(id, name) {
+  if (!SB || !window.confirm(t("lgRemoveAsk", { name: name }))) return;
+  SB.rpc("staff_remove_group_leader", { who: id }).then(function (r) { UI.pastorMsg = r.error ? friendly(r.error) : ""; loadPastor(); });
 }
 function pastorHtml() {
   var P = UI.pastor || {}, h = '<div class="top"><button class="pill" data-act="closepastor">&larr; ' + esc(t("closeReader")) + '</button><button class="pill" data-act="openpastor">' + esc(t("refresh")) + "</button></div>";
@@ -1131,7 +1148,10 @@ function pastorHtml() {
   if (P.serr) h += '<p class="small" role="alert" style="margin-top:8px">' + esc(t("pPastorSql")) + "</p>";
   else {
     (P.staff || []).forEach(function (x) { h += '<p style="border-top:1px solid var(--line);padding:6px 0;margin:0"><b>' + esc(x.name || x.email) + '</b>' + (x.name ? ' <span class="small">&middot; ' + esc(x.email) + "</span>" : "") + "</p>"; });
-    h += '<label class="small" for="pe" style="display:block;margin-top:10px">' + esc(t("pPastorEmail")) + '</label><input class="inp" id="pe" type="email" autocomplete="off" autocapitalize="none"><div style="margin-top:10px"><button class="btn alt" data-act="pastoradd">' + esc(t("pPastorAdd")) + '</button></div><p class="small" role="status" style="margin-top:8px">' + esc(UI.pastorMsg || "") + "</p>";
+    h += '<label class="small" for="pe" style="display:block;margin-top:10px">' + esc(t("pPastorEmail")) + '</label><input class="inp" id="pe" type="email" autocomplete="off" autocapitalize="none"><div style="margin-top:10px"><button class="btn alt" data-act="pastoradd">' + esc(t("pPastorAdd")) + '</button> <button class="btn alt" data-act="lgadd" style="margin-top:6px">' + esc(t("lgAdd")) + '</button></div><p class="small" role="status" style="margin-top:8px">' + esc(UI.pastorMsg || "") + "</p>";
+    h += '<p class="small" style="margin-top:12px"><b>' + esc(t("lgList")) + "</b></p>";
+    if (P.lgerr) h += '<p class="small">' + esc(t("lgSql")) + "</p>";
+    (P.lgs || []).forEach(function (x) { var who = x.name || x.email; h += '<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0"><span class="small">' + esc(who) + (x.name ? " &middot; " + esc(x.email) : "") + '</span><button class="pill" data-act="lgremove" data-id="' + esc(x.uid) + '" data-name="' + esc(who) + '">' + esc(t("grpRemove")) + "</button></div>"; });
   }
   h += "</div>";
   h += '<div class="card"><h3>' + esc(t("pMembers")) + '</h3><p class="small">' + esc(t("pastorNote")) + "</p>";
@@ -1222,6 +1242,7 @@ function grpErr(e) { var m = (e && e.message) || ""; if (/no such group/i.test(m
 function loadGroups() {
   if (!SB || !CLOUD.user) { render(); return; }
   GR.loading = true; GR.err = ""; render();
+  SB.rpc("can_create_groups").then(function (r) { var v = !!(r && r.data === true); if (v !== GR.canCreate) { GR.canCreate = v; render(); } }).catch(function () {});
   SB.rpc("group_mine").then(function (r) {
     if (r.error) throw r.error;
     GR.groups = r.data || [];
@@ -1245,7 +1266,7 @@ function groupCreate() {
   var el = document.getElementById("gn"), v = el ? el.value.trim() : ""; if (!v) return;
   SB.rpc("group_create", { nm: v }).then(function (r) {
     if (r.error) { GR.err = grpErr(r.error); render(); return; }
-    var row = Array.isArray(r.data) ? r.data[0] : r.data; GR.sel = row && row.id; GR.joining = false; loadGroups();
+    var row = Array.isArray(r.data) ? r.data[0] : r.data; GR.sel = row && row.id; GR.joining = false; GR.making = false; loadGroups();
   });
 }
 function groupPost(kind) {
@@ -1271,9 +1292,12 @@ function groupHtml() {
   if (GR.err) h += '<div class="card"><p role="alert">' + esc(GR.err) + "</p></div>";
   if (GR.loading && !GR.groups.length) return h + '<p class="small">' + esc(t("pLoading")) + "</p>";
   var cur = null; GR.groups.forEach(function (g) { if (g.id === GR.sel) cur = g; });
+  if (CLOUD.staff || GR.canCreate) {
+    h += '<div style="margin:0 0 12px"><button class="btn" data-act="lgmake" aria-expanded="' + (GR.making ? "true" : "false") + '">' + esc(t("lgMake")) + "</button></div>";
+    if (GR.making) h += '<div class="card"><label class="small" for="gn">' + esc(t("grpName")) + '</label><input class="inp" id="gn" type="text" maxlength="60"><div style="margin-top:10px"><button class="btn alt" data-act="groupcreate">' + esc(t("grpCreateBtn")) + "</button></div></div>";
+  }
   if (!cur || GR.joining) {
     h += '<div class="card"><h3>' + esc(t("grpJoinHead")) + '</h3><p class="small">' + esc(t("grpJoinP")) + '</p><label class="small" for="gc">' + esc(t("grpCode")) + '</label><input class="inp" id="gc" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" value="' + esc(UI.joinCode || "") + '"><div style="margin-top:10px"><button class="btn" data-act="groupjoin">' + esc(t("grpJoinBtn")) + "</button></div></div>";
-    if (CLOUD.staff) h += '<div class="card"><h3>' + esc(t("grpCreateHead")) + '</h3><label class="small" for="gn">' + esc(t("grpName")) + '</label><input class="inp" id="gn" type="text" maxlength="60"><div style="margin-top:10px"><button class="btn alt" data-act="groupcreate">' + esc(t("grpCreateBtn")) + "</button></div></div>";
     return h;
   }
   if (GR.groups.length > 1) {
@@ -1283,6 +1307,10 @@ function groupHtml() {
   }
   var leader = cur.role === "leader";
   h += '<h2 style="font-size:24px;margin:2px 0 4px">' + esc(cur.name) + '</h2>';
+  if (leader && cur.code) {
+    var link = location.origin + location.pathname + "?join=" + cur.code;
+    h += '<div class="card"><h3>' + esc(t("grpInvite")) + '</h3><p class="small">' + esc(t("grpInviteP")) + '</p><p style="font-family:var(--display);font-size:32px;letter-spacing:.12em;margin:8px 0">' + esc(cur.code) + '</p><button class="btn alt" data-act="groupcopy" data-link="' + esc(link) + '">' + esc(t("grpCopy")) + "</button>" + (GR.msg ? ' <span class="small">' + esc(GR.msg) + "</span>" : "") + "</div>";
+  }
   h += aboutHtml("grpAboutH", ["grpAbout1", "grpAbout2", "grpAbout3", "grpAbout4"]);
   h += '<div class="card"><h3>' + esc(t("grpWall")) + '</h3><textarea id="gw" maxlength="1000" placeholder="' + esc(t("grpWallPh")) + '"></textarea><label class="check"><input type="checkbox" id="gwa"><span class="small">' + esc(t("grpAnon")) + '</span></label><button class="btn" data-act="groupwall">' + esc(t("grpWallPost")) + "</button></div>";
   if (!GR.wall.length) h += '<p class="small">' + esc(t("grpWallNone")) + "</p>";
@@ -1292,10 +1320,6 @@ function groupHtml() {
   if (!GR.devo.length) h += '<p class="small">' + esc(t("grpDevoNone")) + "</p>";
   GR.devo.forEach(function (x) { h += groupNote(x, leader); });
   h += "</div>";
-  if (leader && cur.code) {
-    var link = location.origin + location.pathname + "?join=" + cur.code;
-    h += '<div class="card"><h3>' + esc(t("grpInvite")) + '</h3><p class="small">' + esc(t("grpInviteP")) + '</p><p style="font-family:var(--display);font-size:32px;letter-spacing:.12em;margin:8px 0">' + esc(cur.code) + '</p><button class="btn alt" data-act="groupcopy" data-link="' + esc(link) + '">' + esc(t("grpCopy")) + "</button>" + (GR.msg ? ' <span class="small">' + esc(GR.msg) + "</span>" : "") + "</div>";
-  }
   h += '<div class="card"><h3>' + esc(t("grpMembers")) + " (" + GR.members.length + ")</h3>";
   GR.members.forEach(function (m) {
     h += '<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><span><b>' + esc(m.name) + "</b>" + (m.role === "leader" ? ' <span class="small">&middot; ' + esc(t("grpLeader")) + "</span>" : "") + '<br><span class="small">' + esc(m.days_done) + '/21' + (m.done_today ? " &middot; &#10003; " + esc(t("grpToday")) : "") + "</span></span>" +

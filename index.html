@@ -119,6 +119,9 @@ summary{font-weight:700;cursor:pointer;min-height:32px}
 .lang{display:flex;gap:10px;margin:14px 0}
 .lang .btn{flex:1}
 @media (prefers-reduced-motion:no-preference){.bar>i{transition:width .4s ease}}
+.card.church{border:2px solid var(--gold)}
+.card.church ul{margin:10px 0 0;padding-left:20px}
+.card.church li{margin:6px 0}
 .verse.qt{font-size:18px;border-left-color:var(--flame)}
 details.com summary{font-family:var(--display);font-size:18px;font-weight:800}
 .com p{margin-top:10px}
@@ -695,6 +698,7 @@ function todayHtml() {
   h += '<button class="btn full" data-act="openday" data-n="' + n + '">' + esc(t("openReading")) + '</button>' + listenBtn("today", t("listenRead")) + '<label class="check"><input type="checkbox" data-act="tick" data-k="read"' + (tk.read ? " checked" : "") + "><span>" + esc(t("readTick")) + "</span></label></div>";
   h += comHtml(d);
   h += '<div class="card"><h2>' + esc(t("devotional")) + "</h2><p>" + esc(L(d.dev)) + "</p>" + listenBtn("dev", t("listen")) + "</div>";
+  h += churchHtml(d);
   h += quoteHtml(d);
   h += prayHead("A", "ask");
   h += '<div class="card"><h2>' + esc(t("pray")) + "</h2><p>" + esc(L(d.prayer)) + '</p><label class="small" for="pr" style="display:block;margin-top:10px">' + esc(t("prayerSpace")) + '</label><textarea id="pr" data-note="prayer" placeholder="' + esc(t("prayerPh")) + '">' + esc(nt.prayer) + '</textarea><label class="check"><input type="checkbox" data-act="tick" data-k="pray"' + (tk.pray ? " checked" : "") + "><span>" + esc(t("prayTick")) + "</span></label></div>";
@@ -711,7 +715,23 @@ function todayHtml() {
   var iw = initWeekHtml(Math.min(2, Math.floor((n - 1) / 7)), false);
   h += (iw || '<div class="card" style="margin-top:16px"><h3>' + esc(t("tuesday")) + "</h3><p>" + esc(L(C.prayerNight)) + "</p></div>") + '<p class="note">' + esc(t("saved")) + "</p>";
   setTimeout(fillKeyVerse, 0);
+  setTimeout(fillChurchVerse, 0);
   return h;
+}
+function churchRef(r) { return bookName(r[0]) + " " + r[1] + ":" + r[2] + (r[3] ? "\u2013" + r[3] : ""); }
+function churchHtml(d) {
+  var c = d.church; if (!c) return "";
+  return '<div class="card church"><p class="eyebrow">' + esc(S.lang === "sv" ? "Hela f\u00f6rsamlingens b\u00f6nefokus" : "All Church Prayer Focus") + "</p><h2>" + esc(L(c.focus)) + '</h2><p class="small">' + esc(L(c.theme)) + "</p><ul>" +
+    L(c.points).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + '</ul><div class="verse" id="cv"><cite>' + esc(churchRef(c.ref)) + "</cite></div></div>";
+}
+function fillChurchVerse() {
+  if (!document.getElementById("cv")) return;
+  var r = dayData(UI.view || currentDay()).church.ref;
+  loadBook(r[0]).then(function (b) {
+    var el = document.getElementById("cv"); if (!el) return;
+    var cite = el.querySelector("cite"); if (cite.textContent !== churchRef(r)) return;
+    el.innerHTML = esc(b[r[1] - 1].slice(r[2] - 1, r[3] || r[2]).join(" ")) + cite.outerHTML;
+  }).catch(function () {});
 }
 function fillKeyVerse() {
   var el = document.getElementById("kv"); if (!el) return;
@@ -1392,8 +1412,41 @@ S = load();
   else if (/type=(signup|email_change|invite|magiclink)/.test(hs) || /access_token=/.test(hs)) UI.screen = { type: "confirmed", ok: true };
 })();
 window.addEventListener("load", initCloud);
+
+/* ---------- Auto-update ----------
+   A Home Screen app stays open in the background for days, so it never reloads by itself.
+   When someone comes back to it, compare the published files with the ones this copy started with
+   and reload if they changed. Nothing to bump by hand: any edit on GitHub counts. */
+(function () {
+  var files = [location.pathname, "content.json"], started = null, busy = false, last = 0;
+  function read(mode) {
+    return Promise.all(files.map(function (f) {
+      return fetch(f, { cache: mode }).then(function (r) { if (!r.ok) throw new Error("x"); return r.text(); });
+    })).then(function (parts) { return parts.join("\u0000"); });
+  }
+  function typing() {
+    var els = document.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=time]):not([readonly]), textarea:not([data-note])");
+    for (var i = 0; i < els.length; i++) if (els[i].value !== els[i].defaultValue) return true;
+    var a = document.activeElement;
+    return !!a && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && !/checkbox|radio/.test(a.type)));
+  }
+  function check() {
+    if (document.visibilityState !== "visible" || busy || !started || Date.now() - last < 60000) return;
+    busy = true; last = Date.now();
+    Promise.all([started, read("no-cache")]).then(function (v) {
+      busy = false;
+      if (v[0] !== v[1] && !typing()) location.reload();
+    }).catch(function () { busy = false; });
+  }
+  /* "force-cache" returns the copy the browser just used to open the app. */
+  started = read("force-cache");
+  started.catch(function () { started = null; });
+  document.addEventListener("visibilitychange", check);
+  window.addEventListener("pageshow", check);
+  setInterval(check, 30 * 60000);
+})();
 Promise.all([
-  fetch("content.json").then(function (r) { return r.json(); }),
+  fetch("content.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
   fetch("bible/index.json").then(function (r) { return r.json(); })
 ]).then(function (r) { C = r[0]; BIBLE_INDEX = r[1]; Object.assign(T.en, { errGeneric: "Something went wrong on our side. Please try again in a moment.", instHead: "Keep this on your Home Screen", instP: "Tap the Share button in Safari, then \u201cAdd to Home Screen\u201d. It will open like an app, with the SOS icon.", instBtn: "Got it", pushHead: "Daily reminder", pushP: "Get a gentle reminder each day at the time you choose.", pushTime: "Remind me at", pushOn: "Turn on reminders", pushSave: "Save time", pushOff: "Turn off", pushActive: "Reminders are on, every day at {time}.", pushDenied: "Notifications are blocked. Open Settings, then Notifications, find the SOS app and allow them.", pushNeedInstall: "Daily reminders work from the Home Screen app. Add the app to your Home Screen from Safari's Share menu, open it from the icon, then come back here.", pTesti: "Testimonies", pTestiErr: "Could not load testimonies. Run supabase-testimony.sql once.", pTestiNone: "No testimonies yet.", pTestiAnon: "Anonymous", pTestiRead: "Mark as read", pTestiUnread: "Mark as unread", instIntro: "Do this once and the app opens full-screen like any other app, with its own icon.", instS1: "Open this page in Safari (the blue compass icon). It will not work from inside another app's browser.", instS2: "Look for the Share button: a square with an arrow pointing up. On iPad it is at the top right. On iPhone it is in the bottom bar. In newer versions of iOS, first tap the three dots or three bars (\u2022\u2022\u2022 or \u2630) next to the address bar and Share is in that menu.", instS3: "Scroll down the list that opens until you see \u201cAdd to Home Screen\u201d, and tap it.", instS4: "Tap \u201cAdd\u201d in the top right corner. You can rename it if you like.", instS5: "Go to your Home Screen and tap the SOS icon. That is where you open your 21 Days from now on.", instNote: "Tip: if you cannot find Add to Home Screen, scroll all the way down in the Share list and tap Edit Actions, then add it.", benHead: "Make an account (optional)", benIntro: "You can use the app without one. An account adds these things:", ben1: "Your progress is saved. Switch phones, clear your browser, or use an iPad and phone together and nothing is lost.", ben2: "Pray with a group. Join your Life Group with a code and see who is walking through the 21 days with you.", ben3: "The prayer wall. Share a request that a pastor prays over before it appears, and pray for others.", ben4: "Messages from your Life Group leader, shown inside the app.", ben5: "Your pastors can see that you are taking part, so they can encourage and pray for you.", benPrivacy: "Pastors see your name and which days you have finished, never your journal. You choose what to share and can delete your account at any time.", benCreate: "Create my account", benSkip: "Continue without an account", benLater: "You can make an account any time later." }); Object.assign(T.sv, { errGeneric: "Något gick fel hos oss. Försök igen om en stund.", instHead: "Ha den på din hemskärm", instP: "Tryck på Dela-knappen i Safari och välj \u201cLägg till på hemskärmen\u201d. Då öppnas den som en app, med SOS-ikonen.", instBtn: "Uppfattat", pushHead: "Daglig påminnelse", pushP: "Få en vänlig påminnelse varje dag vid den tid du väljer.", pushTime: "Påminn mig kl.", pushOn: "Slå på påminnelser", pushSave: "Spara tid", pushOff: "Stäng av", pushActive: "Påminnelser är på, varje dag kl. {time}.", pushDenied: "Notiser är blockerade. Öppna Inställningar, sedan Notiser, hitta SOS-appen och tillåt dem.", pushNeedInstall: "Dagliga påminnelser fungerar från appen på hemskärmen. Lägg till appen på hemskärmen från Safaris Dela-meny, öppna den från ikonen och kom sedan tillbaka hit.", pTesti: "Vittnesbörd", pTestiErr: "Kunde inte ladda vittnesbörd. Kör supabase-testimony.sql en gång.", pTestiNone: "Inga vittnesbörd ännu.", pTestiAnon: "Anonym", pTestiRead: "Markera som läst", pTestiUnread: "Markera som oläst", instIntro: "Gör det en gång, så öppnas appen i helskärm som vilken app som helst, med sin egen ikon.", instS1: "Öppna den här sidan i Safari (den blå kompassikonen). Det fungerar inte från en annan apps inbyggda webbläsare.", instS2: "Leta efter Dela-knappen: en fyrkant med en pil uppåt. På iPad finns den uppe till höger. På iPhone finns den i nedre raden. I nyare versioner av iOS trycker du först på de tre prickarna eller tre strecken (\u2022\u2022\u2022 eller \u2630) bredvid adressfältet, och Dela finns i den menyn.", instS3: "Scrolla ner i listan som öppnas tills du ser \u201cLägg till på hemskärmen\u201d och tryck på den.", instS4: "Tryck på \u201cLägg till\u201d uppe till höger. Du kan döpa om den om du vill.", instS5: "Gå till hemskärmen och tryck på SOS-ikonen. Det är där du öppnar dina 21 dagar från och med nu.", instNote: "Tips: hittar du inte Lägg till på hemskärmen, scrolla längst ner i Dela-listan och tryck på Redigera åtgärder, och lägg till den.", benHead: "Skapa ett konto (valfritt)", benIntro: "Du kan använda appen utan konto. Ett konto ger dig det här:", ben1: "Dina framsteg sparas. Byt telefon, rensa webbläsaren eller använd iPad och telefon tillsammans, och inget går förlorat.", ben2: "Be tillsammans med en grupp. Gå med i din livsgrupp med en kod och se vilka som går de 21 dagarna med dig.", ben3: "Förbönsväggen. Dela ett böneämne som en pastor ber över innan det visas, och be för andra.", ben4: "Meddelanden från din livsgruppsledare, direkt i appen.", ben5: "Dina pastorer ser att du deltar, så att de kan uppmuntra och be för dig.", benPrivacy: "Pastorer ser ditt namn och vilka dagar du har klarat, aldrig din dagbok. Du väljer själv vad du delar och kan radera ditt konto när som helst.", benCreate: "Skapa mitt konto", benSkip: "Fortsätt utan konto", benLater: "Du kan skapa ett konto när som helst senare." }); if (C.ui) ["en", "sv"].forEach(function (l) { var o = C.ui[l] || {}; for (var k in o) if (o[k]) T[l][k] = o[k]; }); document.documentElement.lang = S.lang; render(); })
   .catch(function () { app.innerHTML = '<p>Could not load the app files. Please reload the page.</p>'; });

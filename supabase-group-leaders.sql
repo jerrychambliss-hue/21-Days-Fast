@@ -66,4 +66,35 @@ revoke all on function public.can_create_groups(), public.group_create(text), pu
   public.staff_group_leader_list(), public.staff_remove_group_leader(uuid) from public, anon;
 grant execute on function public.can_create_groups(), public.group_create(text), public.staff_add_group_leader(text),
   public.staff_group_leader_list(), public.staff_remove_group_leader(uuid) to authenticated;
+-- Pastors find people by name (email is shown so two people with the same name can be told apart).
+create or replace function public.staff_search_accounts(q text)
+returns table(uid uuid, name text, email text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public._is_staff() then raise exception 'not allowed'; end if;
+  if char_length(btrim(coalesce(q,''))) < 2 then return; end if;
+  return query
+    select p.user_id, p.name::text, u.email::text
+    from public.profiles p join auth.users u on u.id = p.user_id
+    where strpos(lower(p.name), lower(btrim(q))) > 0
+    order by p.name, u.email limit 20;
+end $$;
+
+create or replace function public.staff_add_pastor_id(who uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public._is_staff() then raise exception 'not allowed'; end if;
+  insert into public.staff (user_id) values (who) on conflict do nothing;
+end $$;
+
+create or replace function public.staff_add_group_leader_id(who uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public._is_staff() then raise exception 'not allowed'; end if;
+  insert into public.group_leader_accounts (user_id) values (who) on conflict do nothing;
+end $$;
+
+revoke all on function public.staff_search_accounts(text), public.staff_add_pastor_id(uuid), public.staff_add_group_leader_id(uuid) from public, anon;
+grant execute on function public.staff_search_accounts(text), public.staff_add_pastor_id(uuid), public.staff_add_group_leader_id(uuid) to authenticated;
+
 notify pgrst, 'reload schema';

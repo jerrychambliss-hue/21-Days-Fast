@@ -608,7 +608,7 @@ function doListen(what) {
 }
 
 function topHtml() {
-  return '<div class="top"><div class="brand">' + esc(t("appSub")) + "<small>" + esc(t("title")) + '</small></div><div class="hdr">' + (SB ? '<button class="pill" data-act="account">' + esc(CLOUD.user ? (CLOUD.profile && CLOUD.profile.name ? CLOUD.profile.name.split(" ")[0] : t("acctOn")) : t("acctOff")) + "</button>" : "") + '<button class="pill" data-act="helpwin" aria-label="' + esc(S.lang === "sv" ? "Hj\u00e4lp" : "Help") + '">?</button><button class="pill" data-act="lang">' + esc(t("langBtn")) + "</button></div></div>";
+  return '<div class="top"><div class="brand">' + esc(t("appSub")) + "<small>" + esc(t("title")) + '</small></div><div class="hdr">' + (SB ? '<button class="pill" data-act="account">' + esc(CLOUD.user ? (CLOUD.profile && CLOUD.profile.name ? CLOUD.profile.name.split(" ")[0] : t("acctOn")) : t("acctOff")) + "</button>" : "") + '<button class="pill" data-act="helpwin" aria-label="' + esc(S.lang === "sv" ? "Hj\u00e4lp" : "Help") + '">' + esc(S.lang === "sv" ? "Hj\u00e4lp" : "Help") + '</button><button class="pill" data-act="lang">' + esc(t("langBtn")) + "</button></div></div>";
 }
 function tabsHtml() {
   var tabs = SB ? ["today", "group", "journey", "bible", "fast", "journal"] : ["today", "journey", "bible", "fast", "journal"], h = '<nav class="tabs" aria-label="Main"><div class="in">';
@@ -736,7 +736,7 @@ function helpData(tab) {
 }
 function helpWindow() {
   var d = helpData(UI.tab);
-  return '<div class="praywin" role="dialog" aria-modal="true" aria-label="' + esc(d[0]) + '"><div class="card"><h2>' + esc(d[0]) + "</h2>" + d[1].map(function (x) { return "<p><b>" + esc(x[0]) + (/[?!.]$/.test(x[0]) ? "" : ":") + "</b> " + esc(x[1]) + "</p>"; }).join("") + '<button class="btn full" data-act="helpok" style="margin-top:12px">' + esc(t("instBtn")) + "</button></div></div>";
+  return '<div class="praywin" role="dialog" aria-modal="true" aria-label="' + esc(d[0]) + '"><div class="card"><h2>' + esc(d[0]) + "</h2>" + d[1].map(function (x) { return "<p><b>" + esc(x[0]) + (/[?!.]$/.test(x[0]) ? "" : ":") + "</b> " + esc(x[1]) + "</p>"; }).join("") + '<a class="btn alt full" style="margin-top:12px;display:block;text-align:center;text-decoration:none" href="mailto:jerry.chambliss@soschurch.se?subject=' + encodeURIComponent(S.lang === "sv" ? "Hj\u00e4lp med 21-dagarsappen" : "Help with the 21 Days app") + '">' + esc(S.lang === "sv" ? "Mejla Jerry om du beh\u00f6ver hj\u00e4lp" : "Email Jerry if you need help") + '</a><button class="btn full" data-act="helpok" style="margin-top:10px">' + esc(t("instBtn")) + "</button></div></div>";
 }
 function prayHead(letter, key) {
   return '<div class="prayhead"><span class="pl" aria-hidden="true">' + letter + '</span><div><h2>' + esc(t(key + "H")) + '</h2><p class="small">' + esc(t(key + "P")) + "</p></div></div>";

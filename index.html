@@ -457,6 +457,8 @@ function render() {
     else h += journalHtml();
     h += tabsHtml();
     if (UI.celebrate) h += celebrateHtml();
+    if (!UI.helpWin && UI.tab !== "today" && !UI.celebrate && !UI.welcome && !(S.seenHelp && S.seenHelp[UI.tab])) UI.helpWin = true;
+    if (UI.helpWin) h += helpWindow();
   }
   if (UI.welcome) h += welcomeHtml();
   app.innerHTML = h;
@@ -606,7 +608,7 @@ function doListen(what) {
 }
 
 function topHtml() {
-  return '<div class="top"><div class="brand">' + esc(t("appSub")) + "<small>" + esc(t("title")) + '</small></div><div class="hdr">' + (SB ? '<button class="pill" data-act="account">' + esc(CLOUD.user ? (CLOUD.profile && CLOUD.profile.name ? CLOUD.profile.name.split(" ")[0] : t("acctOn")) : t("acctOff")) + "</button>" : "") + '<button class="pill" data-act="lang">' + esc(t("langBtn")) + "</button></div></div>";
+  return '<div class="top"><div class="brand">' + esc(t("appSub")) + "<small>" + esc(t("title")) + '</small></div><div class="hdr">' + (SB ? '<button class="pill" data-act="account">' + esc(CLOUD.user ? (CLOUD.profile && CLOUD.profile.name ? CLOUD.profile.name.split(" ")[0] : t("acctOn")) : t("acctOff")) + "</button>" : "") + '<button class="pill" data-act="helpwin" aria-label="' + esc(S.lang === "sv" ? "Hj\u00e4lp" : "Help") + '">?</button><button class="pill" data-act="lang">' + esc(t("langBtn")) + "</button></div></div>";
 }
 function tabsHtml() {
   var tabs = SB ? ["today", "group", "journey", "bible", "fast", "journal"] : ["today", "journey", "bible", "fast", "journal"], h = '<nav class="tabs" aria-label="Main"><div class="in">';
@@ -716,6 +718,25 @@ function prayWindow() {
   return '<div class="praywin" role="dialog" aria-modal="true" aria-label="' + esc(prayTitle()) + '"><div class="card"><h2>' + esc(prayTitle()) + "</h2><p>" + esc(sv ? "P.R.A.Y. \u00e4r inte bara f\u00f6r de h\u00e4r 21 dagarna. Det \u00e4r ett enkelt m\u00f6nster som du kan b\u00e4ra med dig hela livet." : "P.R.A.Y. isn\u2019t just for these 21 days. It\u2019s a simple pattern you can carry for life.") + "</p>" +
     steps.map(function (x) { return "<p><b>" + esc(t(x[0])) + ":</b> " + esc(x[1]) + "</p>"; }).join("") +
     "<p>" + esc(sv ? "Ont om tid? L\u00e4gg en minut p\u00e5 varje." : "Short on time? Spend one minute on each.") + '</p><button class="btn full" data-act="prayok" style="margin-top:12px">' + esc(t("instBtn")) + "</button></div></div>";
+}
+function helpData(tab) {
+  var sv = S.lang === "sv", lead = !!(CLOUD.staff || GR.canCreate);
+  var D = {
+    today: sv ? ["Idag", [["Din dag", "Varje dag har ett tema, en text ur Apostlagärningarna och fyra delar: Pausa, Gläds, Be, Överlåt."], ["Läs eller lyssna", "Tryck på Öppna dagens läsning, eller på Lyssna för att höra den uppläst. Kryssa i rutan när du har läst."], ["Be", "I Be-delen finns dagens bönefokus för hela församlingen kommer med två frågor. Ta dig tid. De är till för att du ska brottas med dem. Skriv vad Gud visar dig."], ["Slutför dagen", "När du är klar trycker du på Slutför dag. Då får berget en prick och ett ljus tänds."], ["Missade du en dag?", "Använd Föregående dag, eller öppna den från Resan."]]]
+      : ["Today", [["Your day", "Each day has a theme, a reading from Acts and four parts: Pause, Rejoice, Ask, Yield."], ["Read or listen", "Tap Open today\u2019s reading, or Listen to hear it read aloud. Tick the box when you have read it."], ["Ask", "Today\u2019s All Church Prayer Focus comes with two questions. Take your time. They are meant to make you wrestle. Write what God shows you."], ["Complete the day", "When you are done, tap Complete day. A dot is added to the mountain and a candle is lit."], ["Missed a day?", "Use Previous day, or open it from Journey."]]],
+    group: sv ? ["Grupp", [["Gå med i en grupp", "Skriv in koden från din livsgruppsledare och tryck på Gå med. Sedan ser du din grupp och vilka som går tillsammans med dig."]].concat(lead ? [["Skapa en grupp", "Som livsgruppsledare trycker du på Skapa en grupp. Du får en kod och en länk att dela."]] : [])]
+      : ["Group", [["Join a group", "Enter the code from your Life Group leader and tap Join. You will see your group and who is walking with you."]].concat(lead ? [["Make a group", "As a Life Group Leader, tap Make a group. You get a code and an invite link to share."]] : [])],
+    journey: sv ? ["Resan", [["Berget och ljusen", "Berget och de 21 ljusen visar hur långt du har kommit. Tryck på en dag för att öppna den."]]] : ["Journey", [["The mountain and candles", "The mountain and the 21 candles show how far you have come. Tap any day to open it."]]],
+    bible: sv ? ["Bibeln", [["Läs", "Välj en bok och läs. Tryck på en vers för att markera den. Dina markeringar samlas högst upp."], ["Sök", "Skriv i sökrutan för att hitta en bok snabbt."]]] : ["Bible", [["Read", "Pick a book and read. Tap a verse to highlight it. Your highlights collect at the top."], ["Search", "Type in the search box to find a book quickly."]]],
+    fast: sv ? ["Fasta", [["Välj din fasta", "Välj det som passar dig. Du kan ändra när som helst. Tryck på rutan bredvid den du vill ha."]]] : ["Fast", [["Choose your fast", "Choose what fits you. You can change it any time. Tap the box beside the one you want."]]],
+    journal: sv ? ["Dagbok", [["Dina anteckningar", "Dina anteckningar från varje dag samlas här."], ["Ditt vittnesbörd", "När de 21 dagarna är slut kan du skriva ett vittnesbörd och dela det med pastorerna, anonymt eller med ditt namn, så att vi kan fira tillsammans med dig!"]]]
+      : ["Journal", [["Your notes", "Your notes from each day collect here."], ["Your testimony", "At the end of your 21 days you have the opportunity to write a testimony and share it with the pastors, anonymously or with your name, so we can celebrate with you!"]]]
+  };
+  return D[tab] || D.today;
+}
+function helpWindow() {
+  var d = helpData(UI.tab);
+  return '<div class="praywin" role="dialog" aria-modal="true" aria-label="' + esc(d[0]) + '"><div class="card"><h2>' + esc(d[0]) + "</h2>" + d[1].map(function (x) { return "<p><b>" + esc(x[0]) + (/[?!.]$/.test(x[0]) ? "" : ":") + "</b> " + esc(x[1]) + "</p>"; }).join("") + '<button class="btn full" data-act="helpok" style="margin-top:12px">' + esc(t("instBtn")) + "</button></div></div>";
 }
 function prayHead(letter, key) {
   return '<div class="prayhead"><span class="pl" aria-hidden="true">' + letter + '</span><div><h2>' + esc(t(key + "H")) + '</h2><p class="small">' + esc(t(key + "P")) + "</p></div></div>";
@@ -907,6 +928,8 @@ document.addEventListener("click", function (e) {
   else if (a === "pushon") { pushEnable(); }
   else if (a === "pushoff") { pushDisable(); }
   else if (a === "hidepush") { S.hidePush = true; save(); render(); }
+  else if (a === "helpwin") { UI.helpWin = true; render(); }
+  else if (a === "helpok") { UI.helpWin = false; S.seenHelp = S.seenHelp || {}; S.seenHelp[UI.tab] = true; saveLocal(); render(); }
   else if (a === "praywin") { UI.prayWin = true; render(); }
   else if (a === "prayok") { UI.prayWin = false; S.seenPray = true; saveLocal(); render(); }
   else if (a === "psearch") searchPeople();
